@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "./Button";
 import { agendas, installCommands } from "@/content/site";
 
 export function ThemeToggle() {
   return (
-    <button
-      className="icon-button"
+    <Button
+      size="icon"
       aria-label="Přepnout světlý a tmavý vzhled"
       onClick={() => {
         const dark = document.documentElement.classList.toggle("dark");
@@ -26,7 +27,7 @@ export function ThemeToggle() {
         />
         <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" />
       </svg>
-    </button>
+    </Button>
   );
 }
 
@@ -88,9 +89,9 @@ export function InstallCommands() {
     <div className="terminal">
       <div className="terminal-header">
         <span>Linux + Docker Compose</span>
-        <button className="button button-small" onClick={copy}>
+        <Button size="sm" onClick={copy}>
           Kopírovat příkazy
-        </button>
+        </Button>
       </div>
       <pre tabIndex={0} aria-label="Instalace rozvrhu včetně závislostí">
         <code>{installCommands}</code>

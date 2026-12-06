@@ -1,3 +1,4 @@
+import { ButtonLink } from "@/components/Button";
 import {
   AgendaExplorer,
   InstallCommands,
@@ -12,9 +13,9 @@ function Arrow() {
 export default function Home() {
   return (
     <>
-      <a className="skip-link button" href="#content">
+      <ButtonLink className="skip-link" href="#content">
         Přejít na obsah
-      </a>
+      </ButtonLink>
       <header className="site-header shell">
         <a href="#" className="wordmark" aria-label="bod, úvodní stránka">
           <span className="logo" aria-hidden="true" />
@@ -46,12 +47,12 @@ export default function Home() {
               třídnice na jednom místě. Agendy pro vlastní školní server.
             </p>
             <div className="actions">
-              <a className="button button-primary" href="#instalace">
+              <ButtonLink variant="default" size="lg" href="#instalace">
                 Nainstalovat bod <span aria-hidden="true">↓</span>
-              </a>
-              <a className="text-link" href={links.docs}>
+              </ButtonLink>
+              <ButtonLink size="lg" href={links.docs}>
                 Otevřít dokumentaci <Arrow />
-              </a>
+              </ButtonLink>
             </div>
             <p className="hero-note">#myslimenabudoucnost</p>
           </div>

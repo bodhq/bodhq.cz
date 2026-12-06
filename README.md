@@ -22,11 +22,12 @@ controls are in `src/components/SiteControls.tsx`.
 
 ## Brand assets
 
-`src/styles/vendor/bod-tokens.css`, the logo and the local font are vendored
+`src/styles/vendor/bod-tokens.css`, `bod-buttons.css`, the logo and the local font are vendored
 from `bodhq/bod` at commit
 `e325ea65cf37701bd842d8227479a6facdad05a9`:
 
 - `packages/core-web/src/ui/styles/tokens.css`
+- The `.ui-button` and `.button-content` rules from `packages/core-web/src/ui/styles/primitives.css`
 - `apps/web/public/brand/logo.svg`
 - `apps/web/public/fonts/plus-jakarta-sans.ttf`
 - `apps/web/public/fonts/OFL.txt`

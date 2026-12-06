@@ -1,4 +1,5 @@
 @import "../styles/vendor/bod-tokens.css";
+@import "../styles/vendor/bod-buttons.css";
 
 html {
   scroll-behavior: smooth;
@@ -7,16 +8,18 @@ html {
 body {
   -webkit-font-smoothing: antialiased;
 }
-a {
-  color: inherit;
-  text-decoration: none;
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  button {
+    color: inherit;
+  }
 }
 a:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
-}
-button {
-  color: inherit;
 }
 :focus-visible {
   outline: 2px solid var(--color-brand-accessible);
@@ -65,20 +68,6 @@ button {
   font-size: 0.875rem;
   font-weight: 600;
 }
-.icon-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  border: 1px solid var(--theme-border-subtle);
-  border-radius: var(--radius-control);
-  background: var(--theme-surface-100);
-}
-.icon-button:hover {
-  background: var(--theme-surface-hover);
-}
 .hero {
   padding-block: var(--bod-space-16);
 }
@@ -123,39 +112,11 @@ h1 {
 }
 .actions {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: var(--bod-space-4);
-  justify-content: center;
-}
-.button {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--bod-space-6);
-  min-height: 48px;
-  padding: var(--bod-space-3) var(--bod-space-5);
-  border: 1px solid var(--theme-border-subtle);
-  border-radius: var(--radius-control);
-  background: var(--theme-surface-100);
-  font-size: 0.875rem;
-  font-weight: 650;
-}
-.button:hover {
-  background: var(--theme-surface-hover);
-  text-decoration: none;
-}
-.button-primary {
-  background: var(--bod-brand-lime);
-  color: var(--bod-brand-ink);
-  border-color: var(--bod-brand-lime-edge);
-}
-.button-primary:hover {
-  background: color-mix(
-    in srgb,
-    var(--bod-brand-lime) 88%,
-    var(--bod-brand-white)
-  );
+  justify-content: flex-start;
 }
 .text-link {
   display: inline-flex;
@@ -341,12 +302,6 @@ dd {
   border-bottom: 1px solid var(--theme-border-subtle);
   font-size: 0.75rem;
   color: var(--color-text-secondary);
-}
-.button-small {
-  min-height: 44px;
-  padding: var(--bod-space-2) var(--bod-space-3);
-  font-size: 0.75rem;
-  gap: var(--bod-space-2);
 }
 pre {
   padding: var(--bod-space-6);
@@ -541,4 +496,18 @@ pre {
   display: block;
   margin-bottom: var(--bod-space-3);
   font-weight: 600;
+}
+
+.actions .ui-button {
+  flex: 1 1 13rem;
+  margin-bottom: var(--bod-space-1);
+}
+.ui-button:hover {
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-button,
+  .button-content {
+    transition: none;
+  }
 }

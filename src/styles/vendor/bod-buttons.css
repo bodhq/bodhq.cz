@@ -1,0 +1,150 @@
+@layer components {
+  .ui-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: var(--control-height);
+    max-width: 100%;
+    padding: var(--control-padding-y) var(--bod-space-4);
+    border: 0;
+    border-radius: var(--radius-control);
+    font-size: var(--bod-type-control);
+    font-weight: var(--bod-type-semibold);
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    outline: var(--focus-ring-width) solid transparent;
+    outline-offset: var(--focus-ring-offset);
+    transition:
+      background-color 140ms,
+      color 140ms,
+      transform 160ms,
+      box-shadow 160ms;
+  }
+  .button-content {
+    position: relative;
+    max-width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .ui-button:focus-visible {
+    outline-color: var(--color-brand-accessible);
+  }
+  .ui-button:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  .ui-button[data-size="sm"] {
+    min-height: var(--control-height);
+    padding: 5px 10px;
+    font-size: var(--bod-type-small);
+  }
+  .ui-button[data-size="lg"] {
+    min-height: calc(var(--control-height) + 8px);
+    padding-inline: 22px;
+  }
+  .ui-button[data-size="icon"] {
+    width: var(--control-height);
+    height: var(--control-height);
+    min-height: var(--control-height);
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .ui-button[data-depth="raised"] {
+    margin-bottom: 4px;
+    padding: 0;
+    border: 0;
+    background: var(--edge-primary);
+    color: var(--color-brand-text);
+    box-shadow: 0 4px 0 var(--edge-primary);
+  }
+  .ui-button[data-depth="raised"] > .button-content {
+    flex: 1;
+    min-height: inherit;
+    padding: var(--control-padding-y) var(--bod-space-4);
+    border-radius: inherit;
+    background: var(--color-brand-base);
+    transition: transform 160ms;
+  }
+  .ui-button[data-variant="destructive"] > .button-content {
+    background: var(--color-destructive-fill);
+    color: white;
+  }
+  .ui-button[data-depth="raised"]:hover > .button-content {
+    transform: translateY(-1px);
+  }
+  .ui-button[data-depth="raised"]:active {
+    background: transparent;
+    transition: none;
+  }
+  .ui-button[data-depth="raised"]:active > .button-content {
+    transform: translateY(4px);
+  }
+  .ui-button[data-variant="destructive"] {
+    --edge-primary: var(--edge-destructive);
+    background: var(--edge-primary);
+    color: white;
+  }
+  .ui-button[data-variant="outline"],
+  .ui-button[data-variant="secondary"] {
+    background: var(--theme-surface-200);
+    color: var(--color-text-primary);
+  }
+  .ui-button[data-variant="outline"]:hover,
+  .ui-button[data-variant="secondary"]:hover {
+    background: var(--theme-surface-hover);
+  }
+  .ui-button[data-variant="ghost"],
+  .ui-button[data-variant="muted"],
+  .ui-button[data-variant="choice"] {
+    background: transparent;
+    color: var(--color-text-secondary);
+  }
+  .ui-button[data-depth="flat"]:hover,
+  .ui-button[aria-pressed="true"][data-depth="flat"] {
+    background: var(--theme-surface-hover);
+    color: var(--color-text-primary);
+  }
+  .ui-button[data-depth]:disabled {
+    background: var(--theme-surface-300);
+    color: var(--color-text-secondary);
+    box-shadow: none;
+    transform: none;
+    opacity: 1;
+  }
+  .ui-button[data-depth="raised"]:disabled > .button-content {
+    background: var(--theme-surface-300);
+    color: var(--color-text-secondary);
+    transform: none;
+  }
+  .ui-button[data-variant="link"] {
+    color: var(--color-brand-accessible);
+    padding-inline: 0;
+  }
+  .ui-button[data-variant="link"]:hover {
+    background: transparent;
+    text-decoration: underline;
+  }
+  .ui-button[data-variant="success"] {
+    color: var(--status-success);
+    background: color-mix(in oklch, var(--status-success) 10%, transparent);
+  }
+  .ui-button[data-variant="warning"] {
+    color: var(--status-warning);
+    background: color-mix(in oklch, var(--status-warning) 10%, transparent);
+  }
+  .ui-button[data-variant="info"] {
+    color: var(--status-info);
+    background: color-mix(in oklch, var(--status-info) 10%, transparent);
+  }
+  .ui-button[aria-pressed="true"] {
+    font-weight: var(--bod-type-strong);
+  }
+}
