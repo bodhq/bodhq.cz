@@ -1,10 +1,6 @@
 import { Hero } from "@/components/Hero";
-import { ButtonLink } from "@/components/Button";
-import {
-  AgendaExplorer,
-  InstallCommands,
-  ThemeToggle,
-} from "@/components/SiteControls";
+import { SiteHeader } from "@/components/SiteHeader";
+import { AgendaExplorer, InstallCommands } from "@/components/SiteControls";
 import { links } from "@/content/site";
 
 function Arrow() {
@@ -14,24 +10,7 @@ function Arrow() {
 export default function Home() {
   return (
     <>
-      <ButtonLink className="skip-link" href="#content">
-        Přejít na obsah
-      </ButtonLink>
-      <header className="site-header shell">
-        <a href="#" className="wordmark" aria-label="bod, úvodní stránka">
-          <span className="logo" aria-hidden="true" />
-        </a>
-        <nav aria-label="Hlavní navigace">
-          <a href="#agendy">Agendy</a>
-          <a href={links.docs}>
-            Dokumentace <Arrow />
-          </a>
-          <a className="github-link" href={links.github}>
-            GitHub <Arrow />
-          </a>
-          <ThemeToggle />
-        </nav>
-      </header>
+      <SiteHeader />
       <main id="content">
         <Hero />
         <section

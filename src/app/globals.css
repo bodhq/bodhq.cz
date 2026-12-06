@@ -489,6 +489,24 @@ pre {
   transform: none;
   opacity: 1;
 }
+.not-found {
+  min-height: calc(100svh - 104px);
+  display: grid;
+  align-content: center;
+  padding-block: var(--bod-space-16);
+}
+.not-found h1 {
+  max-width: 16ch;
+}
+.not-found-description {
+  max-width: 40rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0;
+}
+.not-found .actions {
+  width: min(100%, 36rem);
+}
+
 @media (width < 1000px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);

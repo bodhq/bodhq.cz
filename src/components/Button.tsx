@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ComponentProps } from "react";
 
 type Appearance = {
@@ -24,11 +25,11 @@ export function ButtonLink({
   size,
   className,
   ...props
-}: ComponentProps<"a"> & Appearance) {
+}: ComponentProps<typeof Link> & Appearance) {
   return (
-    <a {...props} {...appearance({ variant, size, className })}>
+    <Link {...props} {...appearance({ variant, size, className })}>
       <span className="button-content">{children}</span>
-    </a>
+    </Link>
   );
 }
 
