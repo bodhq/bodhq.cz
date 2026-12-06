@@ -1,3 +1,4 @@
+import { Hero } from "@/components/Hero";
 import { ButtonLink } from "@/components/Button";
 import {
   AgendaExplorer,
@@ -32,31 +33,7 @@ export default function Home() {
         </nav>
       </header>
       <main id="content">
-        <section className="hero shell" aria-labelledby="hero-title">
-          <div className="hero-heading">
-            <p className="eyebrow">Od studentů, pro studenty.</p>
-            <h1 id="hero-title">
-              Nová generace
-              <br />
-              školních systémů<span className="period">.</span>
-            </h1>
-          </div>
-          <div className="hero-intro">
-            <p>
-              <strong>Navrženo pro lepší školu.</strong> Rozvrh, prostory a
-              třídnice na jednom místě. Agendy pro vlastní školní server.
-            </p>
-            <div className="actions">
-              <ButtonLink variant="default" size="lg" href="#instalace">
-                Nainstalovat bod <span aria-hidden="true">↓</span>
-              </ButtonLink>
-              <ButtonLink size="lg" href={links.docs}>
-                Otevřít dokumentaci <Arrow />
-              </ButtonLink>
-            </div>
-            <p className="hero-note">#myslimenabudoucnost</p>
-          </div>
-        </section>
+        <Hero />
         <section
           id="agendy"
           className="agenda-section shell"

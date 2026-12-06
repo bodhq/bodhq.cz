@@ -10,16 +10,18 @@ const jakarta = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bodhq.cz"),
-  title: "bod | Nová generace školních systémů",
+  title: "Nová generace školních systémů",
   description:
     "Otevřený školní systém pro vlastní server. Rozvrh, prostory a třídnice jako samostatně instalované agendy.",
   alternates: { canonical: "/" },
-  icons: { icon: "/brand/logo.svg" },
+  icons: {
+    icon: { url: "/brand/favicon.svg", type: "image/svg+xml", sizes: "any" },
+  },
   openGraph: {
     type: "website",
     locale: "cs_CZ",
     siteName: "bod",
-    title: "bod | Nová generace školních systémů",
+    title: "Nová generace školních systémů",
     description: "Navrženo pro lepší školu. Od studentů, pro studenty.",
   },
 };
