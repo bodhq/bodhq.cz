@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 
 type Appearance = {
-  variant?: "default" | "secondary";
+  variant?: "primary" | "secondary";
   size?: "default" | "sm" | "lg" | "icon";
 };
 
@@ -15,7 +15,6 @@ function appearance({
     className: `ui-button ${className}`.trim(),
     "data-variant": variant,
     "data-size": size,
-    "data-depth": variant === "default" ? "raised" : "flat",
   };
 }
 

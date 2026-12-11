@@ -23,14 +23,20 @@ controls are in `src/components/SiteControls.tsx`.
 ## Brand assets
 
 `src/styles/vendor/bod-tokens.css`, `bod-buttons.css`, the logo and the local font are vendored
-from `bodhq/bod` at commit
-`e325ea65cf37701bd842d8227479a6facdad05a9`:
+from the canonical sources in `bodhq/bod`:
 
 - `packages/core-web/src/ui/styles/tokens.css`
-- The `.ui-button` and `.button-content` rules from `packages/core-web/src/ui/styles/primitives.css`
-- `apps/web/public/brand/logo.svg`
+- `packages/core-web/src/ui/styles/buttons.css`
+- `packages/core-web/src/ui/actions/button-interactions.ts`
+- `apps/web/public/brand/logo-black.svg` and `logo-white.svg`
 - `apps/web/public/fonts/plus-jakarta-sans.ttf`
 - `apps/web/public/fonts/OFL.txt`
+
+With a local checkout of bod, synchronise all brand assets together:
+
+```sh
+npm run brand:sync -- ../bod
+```
 
 The Tailwind-only `@theme` alias block is omitted because this website uses plain CSS.
 The upstream token file is authoritative. Update the vendored file from that

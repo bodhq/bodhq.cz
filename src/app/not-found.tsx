@@ -21,7 +21,7 @@ export default function NotFound() {
           Zkontrolujte adresu nebo se vraťte na úvodní stránku.
         </p>
         <div className="actions">
-          <ButtonLink variant="default" size="lg" href="/">
+          <ButtonLink variant="primary" size="lg" href="/">
             Na úvodní stránku <span aria-hidden="true">→</span>
           </ButtonLink>
           <ButtonLink size="lg" href={links.docs}>

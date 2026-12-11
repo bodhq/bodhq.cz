@@ -1,6 +1,7 @@
+import { BrandName } from "@/components/BrandName";
 import { Hero } from "@/components/Hero";
 import { SiteHeader } from "@/components/SiteHeader";
-import { AgendaExplorer, InstallCommands } from "@/components/SiteControls";
+import { InstallCommands } from "@/components/SiteControls";
 import { links } from "@/content/site";
 
 function Arrow() {
@@ -13,25 +14,6 @@ export default function Home() {
       <SiteHeader />
       <main id="content">
         <Hero />
-        <section
-          id="agendy"
-          className="agenda-section shell"
-          aria-labelledby="agendas-title"
-        >
-          <div className="section-heading">
-            <p className="eyebrow">Agendy</p>
-            <h2 id="agendas-title">
-              Škola, prostory,
-              <br />
-              rozvrh a třídnice.
-            </h2>
-            <p>
-              Účty a přístupy jsou součástí jádra. Školní agendy přidáváte
-              zvlášť. Vyberte si, co má vaše instalace umět.
-            </p>
-          </div>
-          <AgendaExplorer />
-        </section>
         <section
           className="principles shell"
           aria-labelledby="principles-title"
@@ -49,7 +31,7 @@ export default function Home() {
               <dt>Data na vašem serveru</dt>
               <dd>
                 Aplikace, databáze i soubory běží ve vaší instalaci. Správu
-                služeb, záloh a obnovy zajišťuje bod CLI.
+                služeb, záloh a obnovy zajišťuje <BrandName /> CLI.
               </dd>
             </div>
             <div>
@@ -75,10 +57,8 @@ export default function Home() {
         >
           <div className="section-heading">
             <p className="eyebrow">Pro správce</p>
-            <h2 id="install-title">
-              Instalace
-              <br />
-              bodu.
+            <h2 id="install-title" className="brand-phrase">
+              Instalace <BrandName />
             </h2>
             <p>
               Linux server, Docker Engine s Compose a curl. Instalační průvodce
@@ -135,10 +115,12 @@ export default function Home() {
         </section>
       </main>
       <footer className="site-footer shell">
-        <a href="#" className="wordmark" aria-label="bod, zpět nahoru">
-          <span className="logo" aria-hidden="true" />
-        </a>
-        <p>Navrženo pro lepší školu.</p>
+        <p className="footer-brand">
+          <a href="#" className="footer-wordmark" aria-label="bod, zpět nahoru">
+            <BrandName />
+          </a>
+          <span>Navrženo pro lepší školu.</span>
+        </p>
         <nav aria-label="Odkazy v zápatí">
           <a href={links.docs}>Dokumentace</a>
           <a href={links.github}>GitHub</a>

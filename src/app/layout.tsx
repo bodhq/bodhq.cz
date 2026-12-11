@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -8,6 +11,11 @@ const jakarta = localFont({
   display: "swap",
 });
 
+const iconVersion = createHash("sha256")
+  .update(readFileSync(join(process.cwd(), "public/brand/favicon.svg")))
+  .digest("hex")
+  .slice(0, 12);
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bodhq.cz"),
   title: "Nová generace školních systémů",
@@ -15,7 +23,12 @@ export const metadata: Metadata = {
     "Otevřený školní systém pro vlastní server. Rozvrh, prostory a třídnice jako samostatně instalované agendy.",
   alternates: { canonical: "/" },
   icons: {
-    icon: { url: "/brand/favicon.svg", type: "image/svg+xml", sizes: "any" },
+    icon: [
+      { url: `/brand/favicon.svg?v=${iconVersion}`, type: "image/svg+xml", sizes: "any" },
+      { url: `/brand/favicon.png?v=${iconVersion}`, type: "image/png", sizes: "32x32" },
+    ],
+    shortcut: `/favicon.ico?v=${iconVersion}`,
+    apple: { url: `/brand/apple-touch-icon.png?v=${iconVersion}`, sizes: "180x180" },
   },
   openGraph: {
     type: "website",
