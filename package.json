@@ -7,7 +7,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "brand:sync": "node scripts/sync-brand.mjs"
   },
   "dependencies": {
     "next": "16.4.5",
@@ -21,5 +22,8 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
