@@ -1,0 +1,103 @@
+/* pohyb patri obalu, naklon desky a stisk klaves zustavaji nezavisle */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 25%) {
+    .hero [data-deck] {
+      animation: deck-pass linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 95%;
+    }
+
+    .section-heading,
+    .section-summary,
+    .release-scope > div {
+      animation: copy-arrive ease-out backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+    .section-summary {
+      animation-range: entry 4% cover 30%;
+    }
+
+    .showcase [data-deck],
+    .link-deck {
+      animation: deck-land ease-out backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+    .developer-section .link-deck {
+      animation-range: entry 0% entry 95%;
+    }
+    .developer-section .section-heading {
+      animation-range: entry 0% entry 100%;
+    }
+
+    /* povrch kazde klavesy vystoupi z desky, transform zustava pro stisk */
+    .link-deck {
+      view-timeline-name: --links;
+    }
+    .deck-link > .button-content {
+      animation: key-rise ease-out backwards;
+      animation-timeline: --links;
+      animation-range: entry 0% entry 45%;
+    }
+    .deck-link:nth-child(2) > .button-content {
+      animation-range: entry 22% entry 67%;
+    }
+    .deck-link:nth-child(3) > .button-content {
+      animation-range: entry 45% entry 90%;
+    }
+
+    @media (width >= 54rem) {
+      .release-scope > :nth-child(2) {
+        animation-range: entry 12% cover 26%;
+      }
+      .release-scope > :nth-child(3) {
+        animation-range: entry 24% cover 28%;
+      }
+    }
+
+    /* pri preskoku klavesnici je cely cil ihned citelny */
+    :is(.section-heading, .section-summary, .release-scope > div, [data-deck]):has(:focus-visible),
+    .link-keys .deck-link:is(:focus-visible, :active) > .button-content {
+      animation: none;
+    }
+  }
+}
+
+@keyframes deck-pass {
+  from {
+    translate: 0 4%;
+    rotate: -4deg;
+    scale: 0.94;
+  }
+  40%, 58% {
+    translate: none;
+    rotate: none;
+    scale: none;
+  }
+  to {
+    translate: 0 -5%;
+    rotate: 6deg;
+    scale: 0.94;
+  }
+}
+
+@keyframes copy-arrive {
+  from {
+    opacity: 0.55;
+    translate: 0 var(--bod-space-8);
+  }
+}
+
+@keyframes deck-land {
+  from {
+    transform: perspective(80rem) translateY(min(8svh, var(--bod-space-16))) rotateX(10deg)
+      scale(0.94);
+  }
+}
+
+@keyframes key-rise {
+  from {
+    translate: 0 calc(var(--button-depth) * 0.8);
+  }
+}

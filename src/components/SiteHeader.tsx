@@ -19,11 +19,12 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Hlavní navigace">
           <Link href="/#agendy">Agendy</Link>
+          <Link className="install-link" href="/#instalace">Spuštění</Link>
           <a href={links.docs}>
-            Dokumentace <Arrow />
+            Nápověda <Arrow />
           </a>
-          <a className="github-link" href={links.github}>
-            GitHub <Arrow />
+          <a className="community-link" href={links.discord}>
+            Discord <Arrow />
           </a>
           <ThemeToggle />
         </nav>

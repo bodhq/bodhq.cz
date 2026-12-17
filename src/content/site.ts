@@ -1,55 +1,58 @@
 export const links = {
   docs: "https://docs.bodhq.cz",
   github: "https://github.com/bodhq/bod",
-  releases: "https://github.com/bodhq/bod/releases",
+  discord: "https://discord.gg/EVzeUAKp7c",
 };
 
 export const agendas = [
   {
     id: "school",
     name: "Škola",
-    title: "Třídy, skupiny a školní roky.",
-    description:
-      "Školní roky, třídy, skupiny, žáci a učitelé. Společný kontext pro navazující agendy.",
-    records: ["Školní rok", "Třídy a skupiny", "Žáci a učitelé"],
-    dependencies: [],
+    description: "Založte třídy, rozdělte žáky do skupin a připravte nový školní rok.",
+    guide: "getting-started/school-setup",
   },
   {
     id: "rooms",
     name: "Prostory",
-    title: "Budovy, podlaží a místnosti.",
-    description:
-      "Evidence budov, podlaží a místností s prostorovým plánkem. Učebny propojené s výukou.",
-    records: ["Budovy a podlaží", "Místnosti", "Prostorový plánek"],
-    dependencies: ["Škola"],
+    description: "Najděte volnou učebnu podle času výuky, typu místnosti a počtu žáků.",
+    guide: "guides/rooms",
   },
   {
     id: "timetable",
     name: "Rozvrh",
-    title: "Plánování a přehled výuky.",
-    description:
-      "Plánování a prohlížení výuky podle tříd, učitelů a učeben. Denní i týdenní pohled nad stejnými daty.",
-    records: ["Třída a skupina", "Vyučující", "Učebna", "Čas výuky"],
-    dependencies: ["Škola", "Prostory"],
+    description: "Nechte si sestavit rozvrh, dolaďte hodiny ručně a ověřte kolize.",
+    guide: "guides/planning",
   },
   {
     id: "classbook",
     name: "Třídnice",
-    title: "Zápisy, docházka a omluvenky.",
-    description:
-      "Zápisy výuky, docházka a žádosti o omluvení. Žák vidí své absence, oprávněný učitel rozhoduje o omluvení.",
-    records: [
-      "Zápis hodiny",
-      "Docházka",
-      "Žádost o omluvení",
-      "Rozhodnutí učitele",
-    ],
-    dependencies: ["Škola", "Prostory", "Rozvrh"],
+    description: "Zapište téma hodiny a docházku. Třídní učitel pak vyřídí omluvenky.",
+    guide: "guides/journal",
+  },
+  {
+    id: "core",
+    name: "Jádro",
+    description: "Nastavte, co žáci, rodiče a učitelé uvidí pod svým školním účtem.",
+    guide: "getting-started/introduction",
   },
 ] as const;
 
-export const installCommands = [
-  "curl -fsSL https://github.com/bodhq/bod/releases/latest/download/install.sh -o install.sh",
-  "sh install.sh",
-  "~/.local/bin/bod install --modules timetable",
-].join("\n");
+export type AgendaId = (typeof agendas)[number]["id"];
+
+export const requirements: Record<AgendaId, AgendaId[]> = {
+  core: [],
+  school: ["core"],
+  rooms: ["core", "school"],
+  timetable: ["core", "school", "rooms"],
+  classbook: ["core", "school", "rooms", "timetable"],
+};
+
+export const setupCommands = [
+  ["git", " clone ", links.github],
+  ["cd", " bod"],
+  ["pnpm", " install", " --frozen-lockfile"],
+  ["pnpm", " dev:setup"],
+  ["cp", " -n .env.example .env"],
+  ["pnpm", " db:dev"],
+  ["pnpm", " dev"],
+] as const;

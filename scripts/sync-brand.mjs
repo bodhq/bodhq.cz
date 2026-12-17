@@ -4,7 +4,7 @@ import { resolve, dirname } from "node:path";
 const root = resolve(import.meta.dirname, "..");
 const source = resolve(process.argv[2] ?? resolve(root, "../bod"));
 const tokens = await readFile(resolve(source, "packages/core-web/src/ui/styles/tokens.css"), "utf8");
-await writeFile(resolve(root, "src/styles/vendor/bod-tokens.css"), tokens.replace(/@theme\s*\{[^}]*\}/, ""));
+await writeFile(resolve(root, "src/styles/vendor/bod-tokens.css"), tokens.replace(/@theme\s*\{/, ":root {"));
 await copyFile(
   resolve(source, "packages/core-web/src/ui/styles/buttons.css"),
   resolve(root, "src/styles/vendor/bod-buttons.css"),

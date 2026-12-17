@@ -1,0 +1,19 @@
+.setup {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: var(--bod-space-8);
+}
+
+.console {
+  padding: var(--bod-space-6) min(2.5%, 1rem);
+}
+
+@media (width < 54rem) {
+  .setup {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bod-space-3);
+    max-width: 37rem;
+    margin-inline: auto;
+  }
+}

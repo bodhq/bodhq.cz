@@ -1,0 +1,190 @@
+@layer components {
+  :root {
+    --deck-surface: var(--bod-light-surface);
+    --deck-shade: var(--bod-light-subtle);
+    --deck-rim: var(--bod-light-border-hover);
+    --deck-edge: var(--deck-rim);
+    --deck-base: color-mix(in srgb, var(--deck-edge) 88%, black);
+    --deck-glint: var(--bod-brand-white);
+    --deck-shadow: rgb(0 0 0 / 18%);
+    --deck-inset: var(--bod-light-muted);
+    --key-face: var(--bod-light-input);
+    --key-edge: var(--bod-light-border-hover);
+    --key-well: var(--bod-light-border-strong);
+    --key-glint: rgb(255 255 255 / 54%);
+    --key-reflection: rgb(255 255 255 / 9%);
+    --key-ink: color-mix(in srgb, var(--color-text-secondary) 66%, var(--color-text-primary));
+  }
+
+  :root.dark {
+    --deck-surface: var(--bod-dark-action-fill);
+    --deck-shade: var(--bod-dark-muted);
+    --deck-rim: var(--bod-dark-border-hover);
+    --deck-edge: var(--bod-dark-surface);
+    --deck-base: var(--bod-dark-border);
+    --deck-glint: var(--bod-dark-border-strong);
+    --deck-shadow: rgb(0 0 0 / 50%);
+    --deck-inset: var(--bod-dark-input);
+    --key-face: var(--bod-dark-action-fill);
+    --key-edge: var(--bod-dark-muted);
+    --key-well: var(--bod-dark-canvas);
+    --key-glint: rgb(255 255 255 / 30%);
+    --key-reflection: rgb(255 255 255 / 6%);
+  }
+
+  [data-deck] {
+    container: deck / inline-size;
+    perspective: 80rem;
+    min-width: 0;
+  }
+
+  /* u dlouhych textu a sirokych ploch zmensime uhel pri stejnem smeru pohledu */
+  [data-deck] > [data-face] {
+    --tilt: 0.4;
+    --deck-key-depth: clamp(8px, 3cqi, 14px);
+    --deck-pad: calc(var(--deck-key-depth) * 1.1);
+    --deck-depth: calc(var(--deck-key-depth) * 0.37);
+    --deck-radius: calc(var(--deck-key-depth) * 2.67);
+    --deck-gap: calc(var(--deck-key-depth) * 0.55);
+    padding: var(--deck-pad);
+    border-radius: var(--deck-radius);
+    transform: rotateX(calc(24deg * var(--tilt) + var(--pointer-y, 0deg)))
+      rotateY(calc(-10deg * var(--tilt) + var(--pointer-x, 0deg)))
+      rotateZ(calc(-9deg * var(--tilt)));
+    background: linear-gradient(130deg, var(--deck-surface), var(--deck-shade) 70%);
+    box-shadow:
+      inset 0 1px 2px var(--deck-glint),
+      0 0 0 1px var(--deck-rim),
+      0 var(--deck-depth) 0 var(--deck-edge),
+      0 calc(var(--deck-depth) + 1px) 0 var(--deck-base),
+      0 calc(var(--deck-depth) * 3) calc(var(--deck-depth) * 4) calc(-1.5 * var(--deck-depth))
+        var(--deck-shadow),
+      0 calc(var(--deck-depth) * 7) calc(var(--deck-depth) * 9) calc(-4 * var(--deck-depth))
+        var(--deck-shadow);
+  }
+
+  [data-deck] > [data-face][role="radiogroup"] {
+    --tilt: 1;
+  }
+  [data-deck] > [data-face]:has(> [data-variant="keycap"]) {
+    display: grid;
+    gap: calc(var(--deck-key-depth) + var(--deck-gap)) var(--deck-gap);
+    padding-block: calc(var(--deck-pad) + var(--deck-key-depth) * 0.8)
+      calc(var(--deck-key-depth) * 0.95);
+  }
+  @container deck (width >= 44rem) {
+    [data-deck] > [data-face] {
+      --tilt: 0.26;
+    }
+  }
+  @container deck (width < 25rem) {
+    [data-deck] > [data-face] {
+      --tilt: 0.16;
+    }
+  }
+  @container deck (width < 16rem) {
+    [data-deck] > [data-face] {
+      --tilt: 0;
+    }
+  }
+
+  .ui-button[data-variant="secondary"]:not(:disabled),
+  .ui-button[data-variant="keycap"] {
+    --button-rest-face: var(--key-face);
+    --button-edge: var(--key-edge);
+    --button-ink: var(--color-text-primary);
+  }
+  .ui-button[data-variant="keycap"][aria-checked="true"],
+  .ui-button[data-variant="keycap"][aria-pressed="true"],
+  .ui-button[data-variant="primary"]:not(:disabled) {
+    --button-rest-face: var(--bod-brand-lime);
+    --button-edge: var(--bod-brand-lime-edge);
+    --button-ink: var(--bod-brand-ink);
+  }
+
+  .ui-button[data-variant="keycap"] {
+    --button-depth: var(--deck-key-depth);
+    --key-radius: calc(var(--button-depth) * 1.67);
+    --key-inset: calc(var(--button-depth) * 0.23);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    align-items: stretch;
+    margin: 0;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+    padding: var(--key-inset);
+    border-radius: var(--key-radius);
+    background: var(--key-well);
+    box-shadow: inset 0 calc(var(--button-depth) * 0.2) calc(var(--button-depth) / 3)
+      rgb(0 0 0 / 45%);
+  }
+
+  .ui-button:not([data-variant="keycap"]) {
+    --button-depth: 0.3em;
+  }
+  .ui-button {
+    --button-lift: calc(var(--button-depth) * 0.23);
+  }
+
+  .ui-button:not([data-variant="keycap"])::after,
+  .ui-button[data-variant="keycap"]::before {
+    background: linear-gradient(
+      90deg,
+      var(--button-edge),
+      color-mix(in srgb, var(--button-edge) 86%, black)
+    );
+    box-shadow: 0 calc(var(--button-depth) * 0.12) calc(var(--button-depth) / 4)
+      var(--deck-shadow);
+  }
+
+  .ui-button[data-variant="keycap"]::before {
+    inset: calc(var(--key-inset) * 2) var(--key-inset) var(--key-inset);
+    border-radius: calc(var(--key-radius) - var(--key-inset));
+    transform: none;
+  }
+
+  /* klikatelna zustava i horni hrana vysunute klavesy */
+  .ui-button[data-variant="keycap"]::after {
+    inset-block-start: calc(-1 * var(--button-depth));
+    pointer-events: auto;
+    transform: none;
+    background: transparent;
+  }
+
+  .ui-button[data-variant="keycap"] > .button-content {
+    bottom: var(--button-depth);
+    border-radius: calc(var(--key-radius) - var(--key-inset));
+  }
+
+  .ui-button:not([data-variant="keycap"])::before,
+  .ui-button[data-variant="keycap"] > .button-content {
+    background-color: var(--button-face);
+    background-image: linear-gradient(
+      150deg,
+      var(--key-reflection),
+      transparent 52%,
+      rgb(0 0 0 / 4%)
+    );
+    --key-bevel:
+      inset 0 1px 1px var(--key-glint),
+      inset 0 calc(var(--button-depth) / -6) calc(var(--button-depth) / 5) rgb(0 0 0 / 5%),
+      0 0 0 1px rgb(0 0 0 / 9%);
+    box-shadow: var(--key-bevel);
+  }
+
+  .ui-button[data-variant="keycap"]:focus-visible::after {
+    outline: none;
+  }
+  .ui-button[data-variant="keycap"]:focus-visible > .button-content {
+    outline: 2px solid currentColor;
+    outline-offset: -0.3rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-button {
+      --button-lift: 0px;
+    }
+  }
+}
