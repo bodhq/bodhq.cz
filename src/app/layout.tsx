@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { ButtonInteractions } from "@/components/SiteControls";
 import "./globals.css";
 
 const jakarta = localFont({
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.bodhq.cz"),
   title: "Nová generace školních systémů",
   description:
-    "Otevřený školní systém pro vlastní server. Rozvrh, prostory a třídnice jako samostatně instalované agendy.",
+    "Otevřený školní systém pro vlastní server. Automatické i ruční sestavení rozvrhu, kontrola kolizí, suplování a třídnice.",
   alternates: { canonical: "/" },
   icons: {
     icon: [
@@ -39,11 +40,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="cs" className={jakarta.variable} suppressHydrationWarning>
       <head>
@@ -53,7 +50,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <ButtonInteractions />
+        {children}
+      </body>
     </html>
   );
 }

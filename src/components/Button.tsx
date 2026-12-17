@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 
 type Appearance = {
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "keycap";
   size?: "default" | "sm" | "lg" | "icon";
 };
 
@@ -26,7 +26,7 @@ export function ButtonLink({
   ...props
 }: ComponentProps<typeof Link> & Appearance) {
   return (
-    <Link {...props} {...appearance({ variant, size, className })}>
+    <Link draggable={false} {...props} {...appearance({ variant, size, className })}>
       <span className="button-content">{children}</span>
     </Link>
   );
@@ -41,11 +41,7 @@ export function Button({
   ...props
 }: ComponentProps<"button"> & Appearance) {
   return (
-    <button
-      {...props}
-      type={type}
-      {...appearance({ variant, size, className })}
-    >
+    <button {...props} type={type} {...appearance({ variant, size, className })}>
       <span className="button-content">{children}</span>
     </button>
   );

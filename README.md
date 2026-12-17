@@ -1,7 +1,11 @@
 # bodhq.cz
 
 Public website for [bod](https://github.com/bodhq/bod), built with Next.js.
-Documentation lives in the bod repository and is linked from this website.
+[Documentation](https://docs.bodhq.cz/) lives in the bod repository. Join the
+[community on Discord](https://discord.gg/EVzeUAKp7c) for feedback or help.
+
+The preview links to the source setup. Only advertise binary installation when
+a public release and its installation assets are available.
 
 ## Development
 
@@ -38,7 +42,8 @@ With a local checkout of bod, synchronise all brand assets together:
 npm run brand:sync -- ../bod
 ```
 
-The Tailwind-only `@theme` alias block is omitted because this website uses plain CSS.
+The sync script converts the Tailwind `@theme` block to `:root` so that the
+shared button colors also resolve in plain CSS.
 The upstream token file is authoritative. Update the vendored file from that
 source rather than adding a second palette. Font licensing is in `src/assets/OFL.txt`.
 
