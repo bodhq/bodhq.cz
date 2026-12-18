@@ -27,15 +27,15 @@ function camera(offset: number) {
 }
 
 function lightAt(surface: string | null, t: number) {
+  // sirsi prechod udrzi mezisnimky i pri rychlem tahu
+  const fill = Math.max(0, Math.min(1, (t - .63) / .33));
   switch (surface) {
     case "mark":
-      return ease(.77, .94, t);
-    case "rim":
-      return ease(.5, .65, t) * (1 - ease(.88, .95, t));
+      return fill * fill * (3 - 2 * fill);
     case "reflection":
-      return ease(.16, .5, t) * (1 - ease(.6, .66, t));
+      return ease(.16, .5, t) * (1 - ease(.57, .81, t));
     default:
-      return 1 - ease(.59, .66, t);
+      return 1 - ease(.68, .94, t);
   }
 }
 

@@ -153,7 +153,7 @@ vec3 glass(vec2 uv,float t,float beat){
     float d=outline(top);
     float aa=max(.0009/size,.72*fwidth(d));
     float a=soft(aa,-aa,d);
-    float enamel=ease(.536,.677,t+.052*(-top.x+.24*top.y))*(1.-ease(.767,.912,t-.034*top.x));
+    float enamel=soft(.63,.96,progress+.052*(-top.x+.24*top.y));
     float streak=bell((top.x-.46*top.y+cos(phase-.6)*.84)*9.);
     vec3 c=exposure(col+bloom);
     c*=1.+lens*(.16+.13*sin(orbit*3.))+echo;

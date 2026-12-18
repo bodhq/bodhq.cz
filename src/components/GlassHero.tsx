@@ -53,7 +53,6 @@ export function GlassHero() {
           <div key={depth} data-texture={texture} />
         ))}
         <div data-texture="5" data-light="reflection" />
-        <div className={styles.rim} data-light="rim" />
         <div className={styles.mark} data-light="mark" />
       </div>
     </div>
