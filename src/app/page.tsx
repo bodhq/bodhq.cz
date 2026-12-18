@@ -176,9 +176,15 @@ export default function Home() {
           <span>Navrženo pro lepší školu. #myslimenabudoucnost</span>
         </p>
         <nav aria-label="Odkazy v zápatí">
-          <a href={links.docs}>Nápověda</a>
-          <a href={links.discord}>Discord</a>
-          <a href={links.github}>GitHub</a>
+          <div>
+            <a href={links.docs}>Nápověda</a>
+            <a href={links.github}>GitHub</a>
+          </div>
+          <div>
+            <a href={links.discord}>Discord</a>
+            <a href={links.instagram} rel="me">Instagram</a>
+            <a href={links.tiktok} rel="me">TikTok</a>
+          </div>
         </nav>
       </footer>
     </>

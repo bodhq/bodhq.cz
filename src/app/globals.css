@@ -359,8 +359,10 @@ h3 {
   padding-block: var(--bod-space-8);
   border-top: 1px solid var(--theme-border-subtle);
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--bod-space-8);
+  justify-content: space-between;
+  gap: var(--bod-space-4) var(--bod-space-8);
 }
 .footer-brand {
   display: flex;
@@ -384,9 +386,11 @@ h3 {
   font-size: 0.8125rem;
   color: var(--color-text-secondary);
 }
-.site-footer nav {
+.site-footer nav,
+.site-footer nav > div {
+  display: flex;
   flex-wrap: wrap;
-  margin-left: auto;
+  gap: 0 var(--bod-space-5);
 }
 .sr-only {
   position: absolute;
@@ -513,14 +517,6 @@ h3 {
   }
   .developer-section h2 {
     text-align: left;
-  }
-  .site-footer {
-    flex-wrap: wrap;
-    gap: var(--bod-space-4);
-  }
-  .site-footer nav {
-    width: 100%;
-    margin-left: 0;
   }
 }
 
