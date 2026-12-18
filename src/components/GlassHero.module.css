@@ -33,6 +33,15 @@
     top: 0;
     height: 100svh;
   }
+  /* sklo pokracuje pod listy, ale draha kamery nezavisi na jejich vysce */
+  @media (any-pointer: coarse) {
+    .track[data-artwork] {
+      overflow: clip;
+    }
+    .track[data-artwork] .stage {
+      overflow: visible;
+    }
+  }
   .track[data-artwork] .stage > div {
     display: block;
     width: calc(var(--hero-span) * 1.2);
