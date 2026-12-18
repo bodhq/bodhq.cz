@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ButtonLink } from "@/components/Button";
 import { Hero } from "@/components/Hero";
 import { ModuleAssembly } from "@/components/ModuleAssembly";
@@ -10,22 +9,25 @@ export const metadata = pageMetadata("/");
 
 export default function Home() {
   return (
-    <main id="content">
+    <main id="content" className={styles.home}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, "\\u003c") }}
       />
       <Hero />
       <section id="projekt" className={styles.project} aria-labelledby="project-title">
-        <header className={`shell section-heading ${styles.center}`}>
+        <header className={`shell ${styles.center}`}>
           <p className="eyebrow">Neděle, 20:05</p>
-          <h2 id="project-title">Do školy musíš.<br /><span>Do minulosti ne.</span></h2>
+          <h2 id="project-title">
+            <span>Do školy musíš.</span>{" "}
+            <span>Do minulosti ne.</span>
+          </h2>
           <p>
             Jdeš se podívat na zítřejší rozvrh a&nbsp;skončíš v&nbsp;roce 2005.
             Známe to. K&nbsp;maturitě jsme proto vytvořili vlastní apku pro celou školu.
           </p>
         </header>
-        <div className={styles.ribbon} aria-hidden="true">
+        <div className={styles.clockScene} aria-hidden="true">
           <div className={styles.clock}>
             <span />
           </div>
@@ -47,9 +49,9 @@ export default function Home() {
               Při sestavování rozvrhu může škola dát přednost kratšímu čekání mezi hodinami
               nebo třeba dřívějšímu konci v&nbsp;pátek.
             </p>
-            <Link className="text-link" href="/rozvrh">
-              Jak ušetřit 55 minut <span aria-hidden="true">→</span>
-            </Link>
+            <a className="text-link" href={`${links.docs}/guides/planning/`}>
+              Jak se sestavuje rozvrh <span aria-hidden="true">↗</span>
+            </a>
           </div>
           <div className="section-heading">
             <h3>Kde byl<br /><span>ten úkol?</span></h3>

@@ -216,7 +216,6 @@ h3 {
   font-weight: 600;
   margin-bottom: var(--bod-space-4);
 }
-.example,
 .showcase,
 .developer-section {
   padding-block: clamp(var(--bod-space-12), 6vw, 6rem);

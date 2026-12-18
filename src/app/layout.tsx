@@ -1,14 +1,11 @@
 import Link from "next/link";
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { ButtonInteractions } from "@/components/SiteControls";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BrandName } from "@/components/BrandName";
 import { links } from "@/content/site";
-import { siteUrl } from "@/content/metadata";
+import { siteUrl, versionedAsset } from "@/content/metadata";
 import "./globals.css";
 
 const jakarta = localFont({
@@ -17,21 +14,16 @@ const jakarta = localFont({
   display: "swap",
 });
 
-const iconVersion = createHash("sha256")
-  .update(readFileSync(join(process.cwd(), "public/brand/favicon.svg")))
-  .digest("hex")
-  .slice(0, 12);
-
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   applicationName: "bod",
   icons: {
     icon: [
-      { url: `/brand/favicon.svg?v=${iconVersion}`, type: "image/svg+xml", sizes: "any" },
-      { url: `/brand/favicon.png?v=${iconVersion}`, type: "image/png", sizes: "32x32" },
+      { url: versionedAsset("/brand/favicon.svg"), type: "image/svg+xml", sizes: "any" },
+      { url: versionedAsset("/brand/favicon.png"), type: "image/png", sizes: "32x32" },
     ],
-    shortcut: `/favicon.ico?v=${iconVersion}`,
-    apple: { url: `/brand/apple-touch-icon.png?v=${iconVersion}`, sizes: "180x180" },
+    shortcut: versionedAsset("/favicon.ico"),
+    apple: { url: versionedAsset("/brand/apple-touch-icon.png"), sizes: "180x180" },
   },
 };
 

@@ -1,14 +1,24 @@
+.home {
+  --hero-span: min(108vw, 124svh);
+  --hero-lift: 0px;
+}
 .project {
   padding-block: clamp(2.5rem, 6svh, 6rem) clamp(4rem, 9vw, 9rem);
 }
 .center {
   text-align: center;
 }
+.center > :global(.eyebrow) {
+  margin-bottom: var(--bod-space-3);
+}
 .center h2 {
   font-size: clamp(2rem, min(10vw, 9svh), 5.5rem);
   line-height: 1.06;
 }
-.center h2 span,
+.center h2 span {
+  display: block;
+}
+.center h2 span:last-child,
 .stories h3 span {
   color: var(--color-brand-accessible);
 }
@@ -23,17 +33,81 @@
   color: var(--color-text-secondary);
   text-wrap: pretty;
 }
-.ribbon {
-  overflow: clip;
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .project {
+    /* kamera konci v meritku .717, logo ma pomer stran 27 ku 16 */
+    --below-mark: calc(50svh - var(--hero-span) * .717 * 8 / 27 + var(--hero-lift));
+    position: relative;
+    margin-block-start: calc(-1 * var(--below-mark));
+    padding-block-start: clamp(1.75rem, 4.5svh, 3.5rem);
+  }
+  @supports (animation-timeline: view()) and (animation-range: contain calc(100% - 1svh)) {
+    .home {
+      --hero-lift: 7svh;
+    }
+    .project {
+      view-timeline-name: --project-entry;
+      view-timeline-inset: 0 calc(100% - 100svh);
+    }
+    .center > p,
+    .center h2 span,
+    .clockScene {
+      --arrival: calc(var(--below-mark) + var(--stagger, 0px));
+      animation: headline-arrive cubic-bezier(.32, 0, .18, 1) backwards;
+      animation-timeline: --project-entry;
+      animation-range: entry calc(var(--arrival) - 25svh) entry var(--arrival);
+    }
+    .center h2 span:first-child {
+      --stagger: 4svh;
+    }
+    .center h2 span:last-child {
+      --stagger: 8svh;
+    }
+    .center > p:last-child {
+      --stagger: 12svh;
+    }
+    .clockScene {
+      --stagger: 16svh;
+    }
+  }
+}
+@keyframes headline-arrive {
+  from {
+    opacity: 0;
+    translate: 0 clamp(1.5rem, 5svh, 3rem);
+  }
+}
+.clockScene {
+  position: relative;
+  overflow-x: clip;
   margin-block: clamp(1.5rem, 4vw, 4rem);
 }
+.clockScene::before,
 .clock {
   width: max(100%, 56rem);
   margin-left: 50%;
+}
+.clock {
   translate: -50% 0;
   aspect-ratio: 48 / 13;
   position: relative;
-  background: url("/brand/school-week.webp") center / contain no-repeat;
+}
+.clockScene::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: 50%;
+  left: 0;
+  translate: -50% -50%;
+  aspect-ratio: 8 / 3;
+  background: url("/brand/school-week-light.webp") center / contain no-repeat;
+  /* prvni maska drzi cifernik ostry, druha plynule utlumuje sklo nad nim a pod nim */
+  mask-image:
+    radial-gradient(ellipse 13.5% 36%, black 82%, transparent),
+    radial-gradient(ellipse 210% 50%, black 18%, #000e 32%, #0009 48%, #0004 64%, #0001 79%, transparent 96%);
+}
+:global(.dark) .clockScene::before {
+  background-image: url("/brand/school-week-dark.webp");
 }
 .clock::before,
 .clock::after,
@@ -45,18 +119,16 @@
   translate: -50% 0;
   transform-origin: bottom;
   border-radius: 100vw;
-  background: var(--bod-brand-lime);
+  background: var(--bod-light-text);
 }
 .clock::before {
   width: .32%;
   height: 17%;
-  background: var(--bod-brand-white);
   rotate: 242.5deg;
 }
 .clock::after {
   width: .24%;
   height: 23%;
-  background: var(--bod-brand-white);
   rotate: 30deg;
 }
 .clock span {
@@ -74,7 +146,7 @@
   width: 24%;
   height: 850%;
   transform-origin: bottom;
-  background: var(--bod-brand-lime);
+  background: var(--bod-light-text-muted);
   rotate: -50deg;
 }
 @media (prefers-reduced-motion: no-preference) {
