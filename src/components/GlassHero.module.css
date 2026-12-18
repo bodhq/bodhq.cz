@@ -40,14 +40,6 @@
     aspect-ratio: 3 / 2;
     animation: camera 1s linear both paused;
   }
-  .track[data-artwork] .stage .rim {
-    width: min(151.2vw, 173.6svh);
-    aspect-ratio: 7 / 5;
-    content: url("/brand/glass-rim-light.webp");
-  }
-  :global(.dark) .track[data-artwork] .stage .rim {
-    content: url("/brand/glass-rim-dark.webp");
-  }
   .stage [data-texture="0"] { content: url("/brand/glass/light0.webp"); }
   :global(.dark) .stage [data-texture="0"] { content: url("/brand/glass/dark0.webp"); }
   .stage [data-texture="1"] { content: url("/brand/glass/light1.webp"); }
