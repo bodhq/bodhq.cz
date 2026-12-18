@@ -8,21 +8,21 @@ export const pages = {
     title: "Nová generace školních systémů",
     description:
       "bod je školní informační systém s otevřeným kódem. Škola si vybere moduly od rozvrhu a třídnice po známky, úkoly a zprávy. Vše běží na jejím serveru.",
-    image: "bod",
-    alt: "Skleněné logo bod a slogan Nová generace školních systémů.",
+    image: "/share/bod.jpg?v=2",
+    alt: "Bílé logo bod na tmavém pozadí.",
   },
   "/rozvrh": {
     title: "Jak se zbavit okna v rozvrhu?",
     description:
       "Zkus přesunout hodiny v rozvrhu třídy 1.LA. Podaří se ti uvolnit učebnu a dostat celou třídu domů o 55 minut dřív?",
-    image: "rozvrh",
+    image: "/share/rozvrh.jpg",
     alt: "Ciferník a otázka O 55 minut dřív domů?",
   },
   "/vyvoj": {
     title: "Jak spustit školní systém lokálně",
     description:
       "Spusťte si bod ze zdrojového kódu. Najdete tu potřebné nástroje, příkazy ke zkopírování, závislosti modulů a dokumentaci pro vývojáře.",
-    image: "vyvoj",
+    image: "/share/vyvoj.jpg",
     alt: "Tři klávesy se symbolem kódu a nápis Spustit lokálně.",
   },
 };
@@ -30,7 +30,7 @@ export const pages = {
 export function pageMetadata(path: keyof typeof pages): Metadata {
   const { title, description, image, alt } = pages[path];
   const url = new URL(path, siteUrl);
-  const preview = new URL(`/share/${image}.jpg`, siteUrl);
+  const preview = new URL(image, siteUrl);
   return {
     title,
     description,
@@ -67,7 +67,7 @@ export const website = {
     url: siteUrl.href,
     description: pages["/"].description,
     applicationCategory: "EducationalApplication",
-    image: new URL(`/share/${pages["/"].image}.jpg`, siteUrl).href,
+    image: new URL(pages["/"].image, siteUrl).href,
     softwareHelp: { "@type": "CreativeWork", url: links.docs },
     sameAs: links.github,
   },
