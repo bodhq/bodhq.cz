@@ -1,34 +1,38 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import { links } from "./site";
 
 export const siteUrl = new URL("https://www.bodhq.cz/");
 
+export function versionedAsset(path: string) {
+  const file = readFileSync(join(process.cwd(), "public", path));
+  const hash = createHash("sha256").update(file).digest("hex").slice(0, 12);
+  return `${path}?v=${hash}`;
+}
+
 export const pages = {
   "/": {
-    title: "Nová generace školních systémů",
+    title: "Školní informační systém s otevřeným kódem",
+    shareTitle: "Nová generace školních systémů",
     description:
-      "bod je školní informační systém s otevřeným kódem. Škola si vybere moduly od rozvrhu a třídnice po známky, úkoly a zprávy. Vše běží na jejím serveru.",
-    image: "/share/bod.jpg?v=2",
-    alt: "Bílé logo bod na tmavém pozadí.",
-  },
-  "/rozvrh": {
-    title: "Jak se zbavit okna v rozvrhu?",
-    description:
-      "Zkus přesunout hodiny v rozvrhu třídy 1.LA. Podaří se ti uvolnit učebnu a dostat celou třídu domů o 55 minut dřív?",
-    image: "/share/rozvrh.jpg",
-    alt: "Ciferník a otázka O 55 minut dřív domů?",
+      "Rozvrh, známky, zprávy a úkoly v jedné aplikaci. Škola si vybere, které moduly potřebuje, a provozuje bod na vlastním serveru.",
+    image: versionedAsset("/share/bod.jpg"),
+    alt: "Bílé logo bod mezi dvěma skleněnými oblouky na tmavém pozadí.",
   },
   "/vyvoj": {
-    title: "Jak spustit školní systém lokálně",
+    title: "Lokální instalace a vývoj školního informačního systému",
+    shareTitle: "Jak spustit bod na vlastním počítači",
     description:
       "Spusťte si bod ze zdrojového kódu. Najdete tu potřebné nástroje, příkazy ke zkopírování, závislosti modulů a dokumentaci pro vývojáře.",
-    image: "/share/vyvoj.jpg",
+    image: versionedAsset("/share/vyvoj.jpg"),
     alt: "Tři klávesy se symbolem kódu a nápis Spustit lokálně.",
   },
 };
 
 export function pageMetadata(path: keyof typeof pages): Metadata {
-  const { title, description, image, alt } = pages[path];
+  const { title, shareTitle, description, image, alt } = pages[path];
   const url = new URL(path, siteUrl);
   const preview = new URL(image, siteUrl);
   return {
@@ -41,13 +45,13 @@ export function pageMetadata(path: keyof typeof pages): Metadata {
       locale: "cs_CZ",
       siteName: "bod",
       url,
-      title,
+      title: shareTitle,
       description,
       images: [{ url: preview, width: 1200, height: 630, type: "image/jpeg", alt }],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: shareTitle,
       description,
       images: [{ url: preview, alt }],
     },
@@ -67,6 +71,9 @@ export const website = {
     url: siteUrl.href,
     description: pages["/"].description,
     applicationCategory: "EducationalApplication",
+    operatingSystem: "Web",
+    inLanguage: ["cs", "en"],
+    license: new URL("blob/main/LICENSE", links.github + "/").href,
     image: new URL(pages["/"].image, siteUrl).href,
     softwareHelp: { "@type": "CreativeWork", url: links.docs },
     sameAs: links.github,

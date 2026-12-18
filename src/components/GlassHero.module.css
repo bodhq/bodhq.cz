@@ -35,7 +35,7 @@
   }
   .track[data-artwork] .stage > div {
     display: block;
-    width: min(129.6vw, 148.8svh);
+    width: calc(var(--hero-span) * 1.2);
     max-width: none;
     aspect-ratio: 3 / 2;
     animation: camera 1s linear both paused;
@@ -53,7 +53,7 @@
   .stage [data-texture="5"] { content: url("/brand/glass/light5.webp"); }
   :global(.dark) .stage [data-texture="5"] { content: url("/brand/glass/dark5.webp"); }
   .track[data-artwork] .stage .mark {
-    width: min(108vw, 124svh);
+    width: var(--hero-span);
     aspect-ratio: 27 / 16;
     background-color: var(--color-text-primary);
     mask: url("/brand/logo-black.svg") center / contain no-repeat;
@@ -62,6 +62,12 @@
     background-color: var(--bod-brand-lime);
   }
   @supports (animation-timeline: view()) and (animation-range: contain) {
+    /* pri odlepeni ma logo stejnou rychlost jako obsah pod nim */
+    .stage {
+      animation: release-mark cubic-bezier(.3333, 0, .6667, .3333) both;
+      animation-timeline: --hero-scroll;
+      animation-range: contain calc(100% - 2 * var(--hero-lift)) contain 100%;
+    }
     .track[data-artwork] .stage > div {
       animation-duration: auto;
       animation-play-state: running;
@@ -69,6 +75,9 @@
       animation-range: contain;
     }
   }
+}
+@keyframes release-mark {
+  to { translate: 0 calc(-1 * var(--hero-lift)); }
 }
 
 /* po zmereni nadpisu se klicove snimky doplni podle rozmeru obrazovky */

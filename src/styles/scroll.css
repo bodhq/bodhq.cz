@@ -56,7 +56,8 @@
       }
     }
 
-    /* pri preskoku klavesnici je cely cil ihned citelny */
+    /* pri primem odkazu i preskoku klavesnici zustane cil na miste */
+    .section-heading:target,
     :is(.section-heading, .section-summary, .release-scope > div, [data-deck]):has(:focus-visible),
     .link-keys .deck-link:is(:focus-visible, :active) > .button-content {
       animation: none;
