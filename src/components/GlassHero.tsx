@@ -1,101 +1,93 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { createGlass } from "@/lib/glass";
 import styles from "./GlassHero.module.css";
+
+function mountArtwork(area: HTMLElement, copy: Element) {
+  area.dataset.artwork = "";
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const native =
+    CSS.supports("animation-timeline: view()") && CSS.supports("animation-range: contain");
+  // starsi prohlizece posouvaji stejne klicove snimky rucne
+  const animations = native || reduced ? [] : area.getAnimations({ subtree: true });
+  let top = 0;
+  let travel = 1;
+  let last = -1;
+
+  function scroll() {
+    const position = Math.min(1, Math.max(0, (scrollY - top) / travel));
+    if (last === position) return;
+    last = position;
+    for (const animation of animations) animation.currentTime = position * 1000;
+  }
+
+  function resize() {
+    area.style.setProperty("--copy-height", `${copy.getBoundingClientRect().height}px`);
+    if (animations.length) {
+      const bounds = area.getBoundingClientRect();
+      top = bounds.top + scrollY;
+      travel = Math.max(1, bounds.height - area.firstElementChild!.clientHeight);
+      scroll();
+    }
+  }
+
+  const layout = new ResizeObserver(resize);
+  layout.observe(copy);
+  layout.observe(area);
+  resize();
+  if (animations.length) window.addEventListener("scroll", scroll, { passive: true });
+  return () => {
+    window.removeEventListener("scroll", scroll);
+    layout.disconnect();
+    delete area.dataset.artwork;
+    area.style.removeProperty("--copy-height");
+  };
+}
 
 export function GlassHero() {
   const track = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const area = track.current;
-    const element = canvas.current;
     const copy = area?.previousElementSibling;
-    if (!area || !element || !copy) return;
+    if (!area || !copy) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    let scene = createGlass(element);
-    if (!scene) {
-      area.dataset.fallback = "";
-      return;
-    }
-    const titleExit = 0.46;
-    let rendered: number | undefined;
-    let travel = 1;
-    let start = 0;
+    let dispose: (() => void) | undefined;
+    let version = 0;
 
-    // stejna poloha stranky znamena stejny snimek v obou smerech
-    function paint() {
-      if (!scene) return;
-      const progress = reduced.matches
-        ? 0.7
-        : Math.min(1, Math.max(0, (scrollY - start) / travel));
-      if (rendered === progress) return;
-      rendered = progress;
-      scene.draw(progress);
-    }
-
-    function refresh() {
-      scene?.theme();
-      rendered = undefined;
-      paint();
-    }
-
-    function resize() {
-      if (!scene || !area || !element || !copy) return;
-      delete area.dataset.fallback;
-      const copyHeight = copy.getBoundingClientRect().height;
-      const bounds = area.getBoundingClientRect();
-      const stickyTravel = bounds.height - element.clientHeight;
-      const top = bounds.top + scrollY;
-      const distance = Math.max(1, top + stickyTravel);
-      // u nizkych displeju zacne odjezd kamery az po odrolovani casti textu
-      const overflow = top + copyHeight - titleExit * distance;
-      start = Math.min(distance - 1, Math.max(0, overflow / (1 - titleExit)));
-      travel = distance - start;
-      scene.resize(copyHeight, stickyTravel, travel);
-      refresh();
-      area.dataset.ready = "";
-    }
-
-    function lost(event: Event) {
-      event.preventDefault();
-      scene = undefined;
-      if (area) {
-        delete area.dataset.ready;
-        area.dataset.fallback = "";
+    async function setup() {
+      if (!area || !copy) return;
+      const current = ++version;
+      dispose?.();
+      dispose = undefined;
+      if (reduced.matches) {
+        dispose = mountArtwork(area, copy);
+        return;
       }
+      const glass = await import("@/lib/glass").catch(() => undefined);
+      if (current !== version) return;
+      const fallback = () => {
+        dispose?.();
+        dispose = mountArtwork(area, copy);
+      };
+      dispose = glass?.mountGlass(area, copy, fallback) ?? mountArtwork(area, copy);
     }
 
-    function restore() {
-      scene = createGlass(element!);
-      resize();
-    }
-
-    const layout = new ResizeObserver(resize);
-    const theme = new MutationObserver(refresh);
-    theme.observe(document.documentElement, { attributeFilter: ["class"] });
-    layout.observe(area);
-    layout.observe(copy);
-    element.addEventListener("webglcontextlost", lost);
-    element.addEventListener("webglcontextrestored", restore);
-    window.addEventListener("scroll", paint, { passive: true });
-    reduced.addEventListener("change", resize);
-    resize();
+    setup();
+    reduced.addEventListener("change", setup);
     return () => {
-      layout.disconnect();
-      theme.disconnect();
-      element.removeEventListener("webglcontextlost", lost);
-      element.removeEventListener("webglcontextrestored", restore);
-      window.removeEventListener("scroll", paint);
-      reduced.removeEventListener("change", resize);
-      scene?.dispose();
+      version++;
+      reduced.removeEventListener("change", setup);
+      dispose?.();
     };
   }, []);
 
   return (
     <div ref={track} aria-hidden="true" className={styles.track}>
-      <canvas ref={canvas} className={styles.stage} />
+      <div className={styles.stage}>
+        <div className={styles.glass} />
+        <div className={styles.mark} />
+      </div>
     </div>
   );
 }

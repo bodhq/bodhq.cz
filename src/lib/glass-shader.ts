@@ -77,6 +77,12 @@ vec3 glass(vec2 uv,float t,float beat){
     origin.xy+=focus;
     float gap=(.027+.011*slide)*(1.-.946*land);
     gap=mix(gap,.029,intro);
+    // preskoc paprsky mimo vsech osm vrstev vcetne rotace a dosvitu
+    vec2 slope=rd.xy/rd.z;
+    vec2 center=origin.xy-origin.z*slope;
+    vec2 reach=3.5*gap*abs(slope);
+    float margin=.195+.013*length(abs(center)+reach);
+    if(any(greaterThan(abs(center),vec2(.5,.3)+reach+margin)))return canvas;
     float sweep=-.66*cos(phase+.36);
     sweep=mix(sweep,.035+.28*cos(orbit*3.-.96),lens);
     sweep=mix(sweep,.115,intro);
