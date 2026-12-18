@@ -2,34 +2,114 @@
   pointer-events: none;
   height: min(60svh, 70vw);
 }
-.track[data-fallback] {
-  background: url("/brand/logo-black.svg") center / min(60vw, 52svh) auto no-repeat;
-}
-:global(.dark) .track[data-fallback] {
-  background-image: url("/brand/logo-white.svg");
-}
 .stage {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  height: 100%;
+  width: 100%;
+  overflow: clip;
+}
+.stage > * {
+  grid-area: 1 / 1;
+}
+.stage canvas {
+  transform-origin: left bottom;
   width: 100%;
   height: 100%;
-  visibility: hidden;
+  min-width: 0;
+  min-height: 0;
 }
-.track[data-ready] .stage {
-  visibility: visible;
+.glass, .mark {
+  display: none;
+}
+.track[data-artwork] .glass {
+  display: block;
+  width: min(96vw, 84svh);
+  aspect-ratio: 10 / 7;
+  content: url("/brand/glass-light.webp");
+}
+:global(.dark) .track[data-artwork] .glass {
+  content: url("/brand/glass-dark.webp");
 }
 @media (prefers-reduced-motion: no-preference) {
-  .track:not([data-fallback]) {
+  .track {
     grid-area: 1 / 1;
     height: 212svh;
+    view-timeline-name: --hero-scroll;
+    view-timeline-inset: 0 calc(100dvh - 100svh);
   }
   .stage {
     position: sticky;
     top: 0;
     height: 100svh;
   }
+  .track[data-artwork] .mark {
+    display: block;
+    width: min(78vw, 78svh);
+    aspect-ratio: 27 / 16;
+    background-color: var(--color-text-primary);
+    mask: url("/brand/logo-black.svg") center / contain no-repeat;
+  }
+  :global(.dark) .track[data-artwork] .mark {
+    background-color: var(--bod-brand-lime);
+  }
+  .track[data-artwork] .glass {
+    width: min(104vw, 104svh);
+    animation-name: pull-back;
+  }
+  .track[data-artwork] .mark {
+    animation-name: reveal;
+  }
+  .track[data-artwork] :is(.glass, .mark) {
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-play-state: paused;
+  }
+  @supports (animation-timeline: view()) and (animation-range: contain) {
+    .track[data-artwork] :is(.glass, .mark) {
+      animation-duration: auto;
+      animation-play-state: running;
+      animation-timeline: --hero-scroll;
+      animation-range: contain;
+    }
+  }
+}
+
+@keyframes pull-back {
+  0% {
+    translate: 0 0;
+    transform: translate(-42%, calc(var(--copy-height, 32svh) - 46svh + 126%))
+      rotate(12deg) scale(7.6) skewX(0deg);
+    animation-timing-function: cubic-bezier(.27,.12,.43,1);
+  }
+  24% {
+    translate: 0 clamp(-10svh, calc(var(--copy-height, 32svh) * .5 - 24svh), 0px);
+    animation-timing-function: ease-in-out;
+  }
+  65% {
+    translate: 0 0;
+    transform: translate(0, 0) rotate(-5deg) scale(1) skewX(0deg);
+    animation-timing-function: ease-out;
+  }
+  81% { opacity: 1; }
+  94%, 100% {
+    opacity: 0;
+    transform: translate(-5%, -3.2%) rotate(0deg) scale(.96,.89) skewX(7deg);
+  }
+}
+@keyframes reveal {
+  0%, 76% {
+    opacity: 0;
+    transform: rotate(-1deg) scale(1.01,1.03) skewX(-1deg);
+  }
+  94%, 100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1) skewX(0deg);
+  }
 }
 @media (scripting: none) {
-  .track:not([data-fallback]) {
-    display: none;
-  }
+  .track { display: none; }
 }
