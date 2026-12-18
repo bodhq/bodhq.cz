@@ -4,11 +4,16 @@
 @import "../styles/scroll.css";
 
 html {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-side: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --header-height: calc(104px + var(--safe-top));
+  background-color: var(--theme-surface-0);
   scroll-behavior: smooth;
-  scroll-padding-top: var(--bod-space-6);
+  scroll-padding-block: max(var(--bod-space-6), var(--safe-top)) var(--safe-bottom);
 }
 main {
-  scroll-margin-top: 104px;
+  scroll-margin-top: var(--header-height);
 }
 body {
   -webkit-font-smoothing: antialiased;
@@ -35,7 +40,8 @@ a:not(.ui-button):hover {
   color: var(--bod-brand-ink);
 }
 .shell {
-  width: min(100% - var(--bod-space-12), var(--bod-layout-focused));
+  --gutter: var(--bod-space-6);
+  width: min(100% - 2 * max(var(--gutter), var(--safe-side) + var(--bod-space-2)), var(--bod-layout-focused));
   margin-inline: auto;
 }
 .site-header {
@@ -43,7 +49,8 @@ a:not(.ui-button):hover {
   align-items: center;
   justify-content: space-between;
   gap: var(--bod-space-6);
-  min-height: 104px;
+  padding-top: var(--safe-top);
+  min-height: var(--header-height);
 }
 .logo {
   display: block;
@@ -369,7 +376,7 @@ h3 {
   margin-bottom: var(--bod-space-8);
 }
 .site-footer {
-  padding-block: var(--bod-space-8);
+  padding-block: var(--bod-space-8) max(var(--bod-space-8), var(--safe-bottom) + var(--bod-space-3));
   border-top: 1px solid var(--theme-border-subtle);
   display: flex;
   flex-wrap: wrap;
@@ -419,8 +426,8 @@ h3 {
 .skip-link {
   position: fixed;
   z-index: 20;
-  top: var(--bod-space-3);
-  left: var(--bod-space-3);
+  top: calc(var(--safe-top) + var(--bod-space-3));
+  left: calc(var(--safe-side) + var(--bod-space-3));
   transform: translateY(-200%);
   opacity: 0;
 }
@@ -429,7 +436,7 @@ h3 {
   opacity: 1;
 }
 .not-found {
-  min-height: calc(100svh - 104px);
+  min-height: calc(100svh - var(--header-height));
   display: grid;
   align-content: center;
   padding-block: var(--bod-space-16);
@@ -487,11 +494,13 @@ h3 {
   }
 }
 @media (width < 700px) {
+  html {
+    --header-height: calc(88px + var(--safe-top));
+  }
   .shell {
-    width: calc(100% - var(--bod-space-8));
+    --gutter: var(--bod-space-4);
   }
   .site-header {
-    min-height: 88px;
     gap: var(--bod-space-3);
   }
   .site-header .logo {
@@ -544,8 +553,8 @@ h3 {
 }
 
 @media (height < 32rem) and (orientation: landscape) {
-  .site-header {
-    min-height: 4.25rem;
+  html {
+    --header-height: calc(4.25rem + var(--safe-top));
   }
   .hero-copy {
     padding-top: var(--bod-space-2);
