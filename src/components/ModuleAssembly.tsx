@@ -1,60 +1,38 @@
 "use client";
 
-import { createContext, useContext, useId, useState, type ReactNode } from "react";
-import { agendas, links, requirements, type AgendaId } from "@/content/site";
+import { useId, useState } from "react";
+import { agendas, requirements, type AgendaId } from "@/content/site";
 import { AgendaSymbol } from "./AgendaSymbol";
 import { Button } from "./Button";
 import { MotionDeck } from "./MotionDeck";
 import styles from "./ModuleAssembly.module.css";
 
-const AgendaContext = createContext<readonly [AgendaId, (value: AgendaId) => void] | null>(
-  null,
-);
+const examples = agendas.filter(({ id }) => id !== "core" && id !== "school" && id !== "rooms");
 
-export function AgendaSelection({ children }: { children: ReactNode }) {
-  const selection = useState<AgendaId>("timetable");
-  return <AgendaContext value={selection}>{children}</AgendaContext>;
-}
+type KeypadProps = {
+  value: AgendaId;
+  onChange: (value: AgendaId) => void;
+  descriptionId?: string;
+};
 
-export function useAgenda() {
-  const selection = useContext(AgendaContext);
-  if (!selection) throw new Error("Missing AgendaSelection");
-  return selection;
-}
-
-export function AgendaKeypad({ descriptionId }: { descriptionId?: string }) {
-  const [value, onChange] = useAgenda();
-  const active = agendas.findIndex((item) => item.id === value);
+export function AgendaKeypad({ value, onChange, descriptionId }: KeypadProps) {
+  const keys = descriptionId ? examples : agendas;
+  const active = keys.findIndex((item) => item.id === value);
   function stepBy(step: number) {
-    onChange(agendas[(active + step + agendas.length) % agendas.length].id);
+    onChange(keys[(active + step + keys.length) % keys.length].id);
   }
 
   return (
     <div className={styles.assembly}>
       <MotionDeck className={styles.stage} onSwipe={stepBy}>
-        {descriptionId && (
-          <span className={styles.hint} aria-hidden="true">
-            Vyberte agendu
-            <svg
-              width="56"
-              viewBox="0 0 64 48"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="1.7"
-            >
-              <path d="M3 40Q39 42 54 7L39 13M54 7l1 14" />
-            </svg>
-          </span>
-        )}
         <div
           className={styles.keypad}
+          data-examples={descriptionId ? "" : undefined}
           role="radiogroup"
           aria-label={descriptionId ? "Prozkoumat školní agendy" : "Prozkoumat závislosti agend"}
           data-face
         >
-          {agendas.map((item, index) => (
+          {keys.map((item, index) => (
             <Button
               variant="keycap"
               className={styles.key}
@@ -90,19 +68,14 @@ export function AgendaKeypad({ descriptionId }: { descriptionId?: string }) {
 
 export function ModuleAssembly() {
   const id = useId();
-  const [agenda] = useAgenda();
+  const [agenda, setAgenda] = useState<AgendaId>("timetable");
   return (
-    <figure id="agendy" className={styles.figure}>
-      <AgendaKeypad descriptionId={id} />
-      <figcaption className={styles.caption}>
-        {agendas.map((item) => (
+    <figure className={styles.figure}>
+      <AgendaKeypad value={agenda} onChange={setAgenda} descriptionId={id} />
+      <figcaption className={styles.caption} aria-live="polite">
+        {examples.map((item) => (
           <div key={item.id} aria-hidden={item.id !== agenda}>
-            <a
-              href={`${links.docs}/${item.guide}/`}
-              aria-label={`Nápověda pro agendu ${item.name}`}
-            >
-              {item.name} <span aria-hidden="true">↗</span>
-            </a>
+            <strong>{item.name}</strong>
             <p id={`${id}-${item.id}`}>{item.description}</p>
           </div>
         ))}

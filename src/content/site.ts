@@ -22,14 +22,34 @@ export const agendas = [
   {
     id: "timetable",
     name: "Rozvrh",
-    description: "Nechte si sestavit rozvrh, dolaďte hodiny ručně a ověřte kolize.",
+    description: "Škola zadá učitele, skupiny a pravidla. Vygenerovaný návrh může ručně doladit.",
     guide: "guides/planning",
   },
   {
     id: "classbook",
     name: "Třídnice",
-    description: "Zapište téma hodiny a docházku. Třídní učitel pak vyřídí omluvenky.",
+    description: "Učitel zapíše docházku a třídní učitel na stejném místě vyřídí omluvenky.",
     guide: "guides/journal",
+  },
+  {
+    id: "assignments",
+    name: "Úkoly",
+    description: "Žák u zadání odevzdá práci a učitel mu tam nechá zpětnou vazbu.",
+  },
+  {
+    id: "communication",
+    name: "Zprávy",
+    description: "Třída má společnou konverzaci. Osobní dotaz může žák poslat učiteli soukromě.",
+  },
+  {
+    id: "grading",
+    name: "Známky",
+    description: "Učitel zveřejní hodnocení a žák u známky uvidí i její váhu.",
+  },
+  {
+    id: "calendar",
+    name: "Kalendář",
+    description: "Školní akce se zobrazí třídám a skupinám, kterých se týkají.",
   },
   {
     id: "core",
@@ -43,6 +63,10 @@ export type AgendaId = (typeof agendas)[number]["id"];
 
 export const requirements: Record<AgendaId, AgendaId[]> = {
   core: [],
+  assignments: ["core", "school"],
+  communication: ["core", "school"],
+  grading: ["core", "school"],
+  calendar: ["core", "school"],
   school: ["core"],
   rooms: ["core", "school"],
   timetable: ["core", "school", "rooms"],

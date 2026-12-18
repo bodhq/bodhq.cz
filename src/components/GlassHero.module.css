@@ -1,0 +1,35 @@
+.track {
+  pointer-events: none;
+  height: min(60svh, 70vw);
+}
+.track[data-fallback] {
+  background: url("/brand/logo-black.svg") center / min(60vw, 52svh) auto no-repeat;
+}
+:global(.dark) .track[data-fallback] {
+  background-image: url("/brand/logo-white.svg");
+}
+.stage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+.track[data-ready] .stage {
+  visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track:not([data-fallback]) {
+    grid-area: 1 / 1;
+    height: 212svh;
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+}
+@media (scripting: none) {
+  .track:not([data-fallback]) {
+    display: none;
+  }
+}

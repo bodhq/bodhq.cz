@@ -18,13 +18,13 @@ export function SiteHeader() {
           <span className="logo" aria-hidden="true" />
         </Link>
         <nav aria-label="Hlavní navigace">
-          <Link href="/#agendy">Agendy</Link>
-          <Link className="install-link" href="/#instalace">Spuštění</Link>
+          <Link href="/#agendy">Pro školy</Link>
+          <Link className="install-link" href="/vyvoj">Pro vývojáře</Link>
           <a href={links.docs}>
             Nápověda <Arrow />
           </a>
-          <a className="community-link" href={links.discord}>
-            Discord <Arrow />
+          <a className="source-link" href={links.github}>
+            GitHub <Arrow />
           </a>
           <ThemeToggle />
         </nav>
