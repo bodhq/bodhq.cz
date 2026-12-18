@@ -2,6 +2,8 @@ export const links = {
   docs: "https://docs.bodhq.cz",
   github: "https://github.com/bodhq/bod",
   discord: "https://discord.gg/EVzeUAKp7c",
+  instagram: "https://www.instagram.com/bod_hq/",
+  tiktok: "https://www.tiktok.com/@bod_hq",
 };
 
 export const agendas = [
