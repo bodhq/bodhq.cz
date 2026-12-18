@@ -424,7 +424,7 @@ h3 {
   border: 0;
 }
 .skip-link {
-  position: fixed;
+  position: absolute;
   z-index: 20;
   top: calc(var(--safe-top) + var(--bod-space-3));
   left: calc(var(--safe-side) + var(--bod-space-3));
@@ -432,6 +432,7 @@ h3 {
   opacity: 0;
 }
 .skip-link:focus {
+  position: fixed;
   transform: none;
   opacity: 1;
 }
