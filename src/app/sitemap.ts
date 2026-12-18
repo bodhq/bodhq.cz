@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { pages, siteUrl } from "@/content/metadata";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/rozvrh", "/vyvoj"].map((path) => ({ url: `https://www.bodhq.cz${path}` }));
+  return Object.keys(pages).map((path) => ({ url: new URL(path, siteUrl).href }));
 }

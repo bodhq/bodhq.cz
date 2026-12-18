@@ -1,15 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/content/metadata";
 import { ButtonLink } from "@/components/Button";
 import { MotionDeck } from "@/components/MotionDeck";
 import { BrandName } from "@/components/BrandName";
 import { InstallCommands } from "@/components/InstallCommands";
 import { links } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "Spuštění ze zdrojů",
-  description: "Příkazy pro místní spuštění, závislosti školních agend a dokumentace pro vývojáře.",
-  alternates: { canonical: "/vyvoj" },
-};
+export const metadata = pageMetadata("/vyvoj");
 
 function Arrow() {
   return <span aria-hidden="true">↗</span>;
@@ -40,21 +36,21 @@ export default function Development() {
           <InstallCommands />
           <div className="release-scope">
             <div>
-              <h3>Než začnete</h3>
+              <h2>Než začnete</h2>
               <p>
                 Připravte si Git, Docker s Compose, Node.js, pnpm, Python a uv.
                 Do zkušební školy zadávejte jen smyšlené údaje.
               </p>
             </div>
             <div>
-              <h3>Co vyzkoušet</h3>
+              <h2>Co vyzkoušet</h2>
               <p>
                 Založte třídu, rozdělte ji na skupiny a zkuste do rozvrhu umístit dvě
                 hodiny ve stejné učebně. Jak byste kolizi vyřešili?
               </p>
             </div>
             <div>
-              <h3>Kde jste se zasekli?</h3>
+              <h2>Kde jste se zasekli?</h2>
               <p>
                 Na <a className="text-link" href={links.discord}>Discordu</a> nám napište,
                 co jste chtěli udělat a co se stalo. Vynechte jména, hesla a soukromé zprávy.
