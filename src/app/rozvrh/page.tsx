@@ -1,13 +1,9 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/content/metadata";
 import { TimetablePreview } from "@/components/TimetablePreview";
 import { links } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "Jak se zbavit okna v rozvrhu?",
-  description: "Podívej se, jak může třída skončit o 55 minut dřív, a zkus si přesunout hodiny.",
-  alternates: { canonical: "/rozvrh" },
-};
+export const metadata = pageMetadata("/rozvrh");
 
 export default function ScheduleExample() {
   return (

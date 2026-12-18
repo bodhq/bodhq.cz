@@ -8,6 +8,7 @@ import { ButtonInteractions } from "@/components/SiteControls";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BrandName } from "@/components/BrandName";
 import { links } from "@/content/site";
+import { siteUrl } from "@/content/metadata";
 import "./globals.css";
 
 const jakarta = localFont({
@@ -22,11 +23,8 @@ const iconVersion = createHash("sha256")
   .slice(0, 12);
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.bodhq.cz"),
-  title: "Nová generace školních systémů",
-  description:
-    "K maturitě jsme vytvořili apku pro celou školu. Rozvrh, úkoly, zprávy i známky. Co by sis vybral ty?",
-  alternates: { canonical: "/" },
+  metadataBase: siteUrl,
+  applicationName: "bod",
   icons: {
     icon: [
       { url: `/brand/favicon.svg?v=${iconVersion}`, type: "image/svg+xml", sizes: "any" },
@@ -34,13 +32,6 @@ export const metadata: Metadata = {
     ],
     shortcut: `/favicon.ico?v=${iconVersion}`,
     apple: { url: `/brand/apple-touch-icon.png?v=${iconVersion}`, sizes: "180x180" },
-  },
-  openGraph: {
-    type: "website",
-    locale: "cs_CZ",
-    siteName: "bod",
-    title: "Nová generace školních systémů",
-    description: "Navrženo pro lepší školu. Od studentů, pro studenty.",
   },
 };
 

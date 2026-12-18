@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/content/metadata";
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: "https://www.bodhq.cz/sitemap.xml",
+    sitemap: new URL("/sitemap.xml", siteUrl).href,
   };
 }

@@ -292,8 +292,9 @@ h3 {
   margin-top: var(--bod-space-12);
   font-size: var(--bod-type-navigation);
 }
-.release-scope h3 {
+.release-scope h2 {
   font-size: var(--bod-type-emphasis);
+  line-height: 1.25;
   margin-bottom: var(--bod-space-2);
 }
 .terminal {

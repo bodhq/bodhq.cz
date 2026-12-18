@@ -3,11 +3,18 @@ import { ButtonLink } from "@/components/Button";
 import { Hero } from "@/components/Hero";
 import { ModuleAssembly } from "@/components/ModuleAssembly";
 import { links } from "@/content/site";
+import { pageMetadata, website } from "@/content/metadata";
 import styles from "./page.module.css";
+
+export const metadata = pageMetadata("/");
 
 export default function Home() {
   return (
     <main id="content">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, "\\u003c") }}
+      />
       <Hero />
       <section id="projekt" className={styles.project} aria-labelledby="project-title">
         <header className={`shell section-heading ${styles.center}`}>
@@ -59,7 +66,7 @@ export default function Home() {
           <h2 id="agendas-title">Stačí vám<br />jen rozvrh?</h2>
           <p className="agendas-intro">
             Klidně. Každá škola si vybere, jestli přidá i&nbsp;známky, zprávy nebo třeba třídnici.
-            Systém má otevřený kód a&nbsp;běží na serveru školy.
+            Celý školní informační systém má otevřený kód a&nbsp;běží na serveru školy.
           </p>
           <div className={styles.links} id="instalace">
             <ButtonLink href={`${links.docs}/getting-started/modules/`}>
