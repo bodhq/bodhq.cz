@@ -16,39 +16,19 @@
   padding-block: 5% 8%;
 }
 
-.hint {
-  display: none;
-}
-
-@container (width >= 26rem) {
-  .hint {
-    display: flex;
-    position: absolute;
-    right: 89%;
-    bottom: 17%;
-    align-items: flex-end;
-    gap: var(--bod-space-2);
-    white-space: nowrap;
-    font-size: var(--bod-type-small);
-    font-weight: var(--bod-type-semibold);
-    transform: rotate(-8deg);
-    pointer-events: none;
-  }
-}
-
 .keypad {
   margin-inline: 10%;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .key {
-  min-height: max(27cqw, 4.5em);
+  min-height: max(21cqw, 4.5em);
   font: inherit;
   font-weight: var(--bod-type-semibold);
   font-size: max(0.875rem, 4.3cqw);
 }
 
-.key:last-child {
+.keypad:not([data-examples]) .key:last-child {
   grid-column: 1 / -1;
   min-height: max(15cqw, 3em);
 }
@@ -72,16 +52,16 @@
   color: var(--bod-brand-ink);
   background: var(--bod-brand-lime);
 }
-.key:last-child > :global(.button-content) > .included {
+.keypad:not([data-examples]) .key:last-child > :global(.button-content) > .included {
   position: static;
 }
-.key:last-child > :global(.button-content) {
+.keypad:not([data-examples]) .key:last-child > :global(.button-content) {
   flex-direction: row;
   justify-content: space-between;
   padding-inline: 5cqw;
 }
 
-.key:last-child > :global(.button-content) > span {
+.keypad:not([data-examples]) .key:last-child > :global(.button-content) > span {
   font-size: 1.55em;
   margin: 0 auto 0 0;
 }
@@ -101,7 +81,7 @@
 .caption > div[aria-hidden="true"] {
   visibility: hidden;
 }
-.caption a {
+.caption strong {
   display: inline-flex;
   align-items: center;
   gap: var(--bod-space-2);
@@ -120,7 +100,7 @@
     max-width: 23rem;
   }
   .keypad {
-    margin-inline: 14%;
+    margin-inline: 8%;
   }
 }
 
@@ -137,10 +117,10 @@
     flex-direction: row;
     gap: var(--bod-space-3);
   }
-  .key:last-child > :global(.button-content) {
+  .keypad:not([data-examples]) .key:last-child > :global(.button-content) {
     justify-content: center;
   }
-  .key:last-child > :global(.button-content) > span {
+  .keypad:not([data-examples]) .key:last-child > :global(.button-content) > span {
     font-size: 1.1em;
   }
 }

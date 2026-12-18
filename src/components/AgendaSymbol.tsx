@@ -14,6 +14,18 @@ const symbols = {
       <path d="M8 3v4m8-4v4M3 10h18M8 14h1m3 0h1m3 0h.1M8 17.5h1m3 0h1" />
     </>
   ),
+  assignments: (
+    <path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 14l3 3 5-6" />
+  ),
+  communication: (
+    <path d="M8 18H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-5 3zM8 9h8m-8 4h5" />
+  ),
+  grading: (
+    <path d="M4 20h16M8 8l4-3v11m-3 0h6m2-11h4m-2-2v4" />
+  ),
+  calendar: (
+    <path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M9 15l2 2 4-4" />
+  ),
   classbook: (
     <path d="M12 6c-2-2-6-2-10-1v14c4-1 8-1 10 1 2-2 6-2 10-1V5c-4-1-8-1-10 1Zm0 0v14M6 9h2m-2 4h2m8-4h2m-2 4h2" />
   ),

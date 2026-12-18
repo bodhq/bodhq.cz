@@ -4,11 +4,12 @@ import { Fragment, useState } from "react";
 import { agendas, setupCommands, links, requirements, type AgendaId } from "@/content/site";
 import { Button } from "./Button";
 import { MotionDeck } from "./MotionDeck";
-import { AgendaKeypad, useAgenda } from "./ModuleAssembly";
+import { AgendaKeypad } from "./ModuleAssembly";
 import styles from "./InstallCommands.module.css";
 
 function InstallTerminal({ agenda }: { agenda: AgendaId }) {
   const [copyResult, setCopyResult] = useState<string>();
+  const selected = agendas.find((item) => item.id === agenda);
   const names = [...requirements[agenda], agenda]
     .map((id) => agendas.find((item) => item.id === id)?.name)
     .join(", ");
@@ -43,7 +44,12 @@ function InstallTerminal({ agenda }: { agenda: AgendaId }) {
         </code>
       </pre>
       <div className="copy-status">
-        <span>Agendy potřebné pro vybranou ukázku</span> <strong aria-live="polite">{names}</strong>
+        <span>Vybraný modul a jeho závislosti</span> <strong aria-live="polite">{names}</strong>
+        {selected && "guide" in selected && (
+          <a className="text-link" href={`${links.docs}/${selected.guide}/`}>
+            Nápověda pro modul {selected.name} ↗
+          </a>
+        )}
         <strong role="status">{copyResult}</strong>
       </div>
     </>
@@ -51,14 +57,14 @@ function InstallTerminal({ agenda }: { agenda: AgendaId }) {
 }
 
 export function InstallCommands() {
-  const [agenda] = useAgenda();
+  const [agenda, setAgenda] = useState<AgendaId>("timetable");
   return (
     <div className={styles.setup}>
-      <AgendaKeypad />
+      <AgendaKeypad value={agenda} onChange={setAgenda} />
       <div>
         <MotionDeck className={styles.console} stable>
           <div className="terminal" data-face>
-            <InstallTerminal key={agenda} agenda={agenda} />
+            <InstallTerminal agenda={agenda} />
           </div>
         </MotionDeck>
         <div className="operator-links">

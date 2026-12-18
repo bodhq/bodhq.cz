@@ -1,0 +1,142 @@
+.project {
+  padding-block: clamp(2.5rem, 6svh, 6rem) clamp(4rem, 9vw, 9rem);
+}
+.center {
+  text-align: center;
+}
+.center h2 {
+  font-size: clamp(2rem, min(10vw, 9svh), 5.5rem);
+  line-height: 1.06;
+}
+.center h2 span,
+.stories h3 span {
+  color: var(--color-brand-accessible);
+}
+.center > p:last-of-type {
+  margin: var(--bod-space-6) auto 0;
+  max-width: 35em;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+.center > p:last-of-type,
+.stories p {
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+.ribbon {
+  overflow: clip;
+  margin-block: clamp(1.5rem, 4vw, 4rem);
+}
+.clock {
+  width: max(100%, 56rem);
+  margin-left: 50%;
+  translate: -50% 0;
+  aspect-ratio: 48 / 13;
+  position: relative;
+  background: url("/brand/school-week.webp") center / contain no-repeat;
+}
+.clock::before,
+.clock::after,
+.clock span {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  translate: -50% 0;
+  transform-origin: bottom;
+  border-radius: 100vw;
+  background: var(--bod-brand-lime);
+}
+.clock::before {
+  width: .32%;
+  height: 17%;
+  background: var(--bod-brand-white);
+  rotate: 242.5deg;
+}
+.clock::after {
+  width: .24%;
+  height: 23%;
+  background: var(--bod-brand-white);
+  rotate: 30deg;
+}
+.clock span {
+  width: .82%;
+  aspect-ratio: 1;
+  translate: -50% 50%;
+  z-index: 1;
+}
+.clock span::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  translate: -50% 0;
+  width: 24%;
+  height: 850%;
+  transform-origin: bottom;
+  background: var(--bod-brand-lime);
+  rotate: -50deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .clock {
+      view-timeline-name: --sunday;
+    }
+    .clock span::before {
+      animation: seconds linear both;
+      animation-timeline: --sunday;
+      animation-range: entry 5% cover 85%;
+    }
+  }
+}
+@keyframes seconds {
+  from { rotate: -110deg; }
+  to { rotate: 250deg; }
+}
+.stories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 6rem);
+}
+.stories > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.stories h3 {
+  font-size: clamp(2rem, 3.35vw, 3rem);
+  line-height: 1.08;
+}
+.stories p {
+  margin-bottom: var(--bod-space-2);
+}
+.stories a {
+  margin-top: auto;
+}
+.links {
+  display: flex;
+  gap: var(--bod-space-3);
+  flex-wrap: wrap;
+  margin-top: var(--bod-space-6);
+}
+.community {
+  padding-block: clamp(4rem, 10vw, 10rem);
+}
+.community > p:last-of-type {
+  max-width: 23em;
+  text-wrap: balance;
+  margin-bottom: var(--bod-space-6);
+}
+@media (width < 54rem) {
+  .stories {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 30rem;
+    text-align: center;
+  }
+  .stories > div {
+    align-items: center;
+  }
+  .links {
+    justify-content: center;
+  }
+}
