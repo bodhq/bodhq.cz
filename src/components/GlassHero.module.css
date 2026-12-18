@@ -4,50 +4,64 @@
 }
 .stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   height: 100%;
-  width: 100%;
   overflow: clip;
 }
 .stage > * {
   grid-area: 1 / 1;
 }
 .stage canvas {
-  transform-origin: left bottom;
   width: 100%;
   height: 100%;
   min-width: 0;
   min-height: 0;
 }
-.glass, .mark {
+.stage > div {
   display: none;
-}
-.track[data-artwork] .glass {
-  display: block;
-  width: min(96vw, 84svh);
-  aspect-ratio: 10 / 7;
-  content: url("/brand/glass-light.webp");
-}
-:global(.dark) .track[data-artwork] .glass {
-  content: url("/brand/glass-dark.webp");
 }
 @media (prefers-reduced-motion: no-preference) {
   .track {
     grid-area: 1 / 1;
     height: 212svh;
     view-timeline-name: --hero-scroll;
-    view-timeline-inset: 0 calc(100dvh - 100svh);
+    view-timeline-inset: var(--head, 0px) calc(100% - 100svh);
   }
   .stage {
     position: sticky;
     top: 0;
     height: 100svh;
   }
-  .track[data-artwork] .mark {
+  .track[data-artwork] .stage > div {
     display: block;
-    width: min(78vw, 78svh);
+    width: min(129.6vw, 148.8svh);
+    max-width: none;
+    aspect-ratio: 3 / 2;
+    animation: camera 1s linear both paused;
+  }
+  .track[data-artwork] .stage .rim {
+    width: min(151.2vw, 173.6svh);
+    aspect-ratio: 7 / 5;
+    content: url("/brand/glass-rim-light.webp");
+  }
+  :global(.dark) .track[data-artwork] .stage .rim {
+    content: url("/brand/glass-rim-dark.webp");
+  }
+  .stage [data-texture="0"] { content: url("/brand/glass/light0.webp"); }
+  :global(.dark) .stage [data-texture="0"] { content: url("/brand/glass/dark0.webp"); }
+  .stage [data-texture="1"] { content: url("/brand/glass/light1.webp"); }
+  :global(.dark) .stage [data-texture="1"] { content: url("/brand/glass/dark1.webp"); }
+  .stage [data-texture="2"] { content: url("/brand/glass/light2.webp"); }
+  :global(.dark) .stage [data-texture="2"] { content: url("/brand/glass/dark2.webp"); }
+  .stage [data-texture="3"] { content: url("/brand/glass/light3.webp"); }
+  :global(.dark) .stage [data-texture="3"] { content: url("/brand/glass/dark3.webp"); }
+  .stage [data-texture="4"] { content: url("/brand/glass/light4.webp"); }
+  :global(.dark) .stage [data-texture="4"] { content: url("/brand/glass/dark4.webp"); }
+  .stage [data-texture="5"] { content: url("/brand/glass/light5.webp"); }
+  :global(.dark) .stage [data-texture="5"] { content: url("/brand/glass/dark5.webp"); }
+  .track[data-artwork] .stage .mark {
+    width: min(108vw, 124svh);
     aspect-ratio: 27 / 16;
     background-color: var(--color-text-primary);
     mask: url("/brand/logo-black.svg") center / contain no-repeat;
@@ -55,21 +69,8 @@
   :global(.dark) .track[data-artwork] .mark {
     background-color: var(--bod-brand-lime);
   }
-  .track[data-artwork] .glass {
-    width: min(104vw, 104svh);
-    animation-name: pull-back;
-  }
-  .track[data-artwork] .mark {
-    animation-name: reveal;
-  }
-  .track[data-artwork] :is(.glass, .mark) {
-    animation-duration: 1s;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-play-state: paused;
-  }
   @supports (animation-timeline: view()) and (animation-range: contain) {
-    .track[data-artwork] :is(.glass, .mark) {
+    .track[data-artwork] .stage > div {
       animation-duration: auto;
       animation-play-state: running;
       animation-timeline: --hero-scroll;
@@ -78,38 +79,20 @@
   }
 }
 
-@keyframes pull-back {
-  0% {
-    translate: 0 0;
-    transform: translate(-42%, calc(var(--copy-height, 32svh) - 46svh + 126%))
-      rotate(12deg) scale(7.6) skewX(0deg);
-    animation-timing-function: cubic-bezier(.27,.12,.43,1);
-  }
-  24% {
-    translate: 0 clamp(-10svh, calc(var(--copy-height, 32svh) * .5 - 24svh), 0px);
-    animation-timing-function: ease-in-out;
-  }
-  65% {
-    translate: 0 0;
-    transform: translate(0, 0) rotate(-5deg) scale(1) skewX(0deg);
-    animation-timing-function: ease-out;
-  }
-  81% { opacity: 1; }
-  94%, 100% {
-    opacity: 0;
-    transform: translate(-5%, -3.2%) rotate(0deg) scale(.96,.89) skewX(7deg);
-  }
-}
-@keyframes reveal {
-  0%, 76% {
-    opacity: 0;
-    transform: rotate(-1deg) scale(1.01,1.03) skewX(-1deg);
-  }
-  94%, 100% {
-    opacity: 1;
-    transform: rotate(0deg) scale(1) skewX(0deg);
-  }
+/* po zmereni nadpisu se klicove snimky doplni podle rozmeru obrazovky */
+@keyframes camera {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @media (scripting: none) {
   .track { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    background: url("/brand/glass-light.webp") center / contain no-repeat;
+  }
+  :global(.dark) .stage {
+    background-image: url("/brand/glass-dark.webp");
+  }
 }
