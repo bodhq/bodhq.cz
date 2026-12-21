@@ -18,15 +18,15 @@ export default function Development() {
         <div className="shell">
           <header className="section-intro">
             <div className="section-heading">
-              <p className="eyebrow">Vývojová verze</p>
+              <p className="eyebrow">Maturitní projekt ve vývoji</p>
               <h1 id="install-title" className="brand-phrase">
                 Spustit <BrandName /> lokálně
               </h1>
             </div>
             <div className="section-summary">
               <p>
-                Ze zdrojů spustíte všechny agendy najednou. Na klávesnici si můžete
-                prohlédnout, které agendy na sebe navazují. Výběr příkazy nemění.
+                Příkazy spustí vývojovou verzi se všemi školními agendami.
+                Klávesnice ukazuje příklady jejich závislostí. Výběr příkazy nemění.
               </p>
               <a className="text-link" href={`${links.docs}/development/setup/`}>
                 Požadavky a postup spuštění <Arrow />
@@ -61,6 +61,11 @@ export default function Development() {
       </section>
       <section className="developer-section shell" aria-labelledby="developer-title">
         <h2 id="developer-title" className="section-heading">Dokumentace pro vývojáře.</h2>
+        <p className="project-note">
+          Na maturitní práci pracují pouze Eliáš Jan Procházka a Filip Nagy.
+          Externí příspěvky do projektu teď nepřijímáme. Kód si můžete upravit
+          pro vlastní použití podle <a href="/licenses/bod.txt">licence MIT</a>.
+        </p>
         <MotionDeck className="link-deck">
           <div className="link-keys" data-face>
             <ButtonLink
@@ -87,7 +92,7 @@ export default function Development() {
               <strong>
                 Zdrojový kód <Arrow />
               </strong>
-              <span>Repozitář, změny a příspěvky.</span>
+              <span>Repozitář a historie změn.</span>
             </ButtonLink>
           </div>
         </MotionDeck>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { bindButtonInteractions } from "@/lib/vendor/button-interactions";
 import { Button } from "./Button";
 
@@ -31,7 +31,8 @@ export function ThemeToggle() {
   return (
     <Button
       size="icon"
-      aria-label="Přepnout světlý a tmavý vzhled"
+      aria-label="Přepnout a zapamatovat světlý nebo tmavý vzhled"
+      title="Přepnout a zapamatovat vzhled"
       onClick={() => {
         const dark = document.documentElement.classList.toggle("dark");
         try {
@@ -44,5 +45,31 @@ export function ThemeToggle() {
         <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" />
       </svg>
     </Button>
+  );
+}
+
+export function ResetTheme() {
+  const [message, setMessage] = useState("");
+  return (
+    <div className="theme-reset">
+      <Button
+        size="sm"
+        onClick={() => {
+          try {
+            localStorage.removeItem("bod-theme");
+            document.documentElement.classList.toggle(
+              "dark",
+              matchMedia("(prefers-color-scheme: dark)").matches,
+            );
+            setMessage("Uložená volba byla odstraněna.");
+          } catch {
+            setMessage("Prohlížeč nepovolil změnu. Smažte data webu v jeho nastavení.");
+          }
+        }}
+      >
+        Použít vzhled zařízení
+      </Button>
+      <span role="status">{message}</span>
+    </div>
   );
 }

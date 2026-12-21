@@ -1,0 +1,154 @@
+{
+  "modules": {
+    "assignments": {
+      "title": "Úkoly",
+      "requires": [
+        "school"
+      ]
+    },
+    "calendar": {
+      "title": "Školní kalendář",
+      "requires": [
+        "school"
+      ]
+    },
+    "classbook": {
+      "title": "Třídnice",
+      "requires": [
+        "school",
+        "rooms",
+        "timetable"
+      ]
+    },
+    "communication": {
+      "title": "Komunikace",
+      "requires": [
+        "school"
+      ]
+    },
+    "forms": {
+      "title": "Formuláře",
+      "requires": [
+        "school"
+      ]
+    },
+    "grading": {
+      "title": "Hodnocení",
+      "requires": [
+        "school"
+      ]
+    },
+    "reservations": {
+      "title": "Rezervace",
+      "requires": [
+        "school",
+        "rooms"
+      ]
+    },
+    "rooms": {
+      "title": "Učebny",
+      "requires": [
+        "school"
+      ]
+    },
+    "school": {
+      "title": "Evidence školy",
+      "requires": []
+    },
+    "timetable": {
+      "title": "Rozvrh",
+      "requires": [
+        "school",
+        "rooms"
+      ]
+    }
+  },
+  "requirements": {
+    "core": [],
+    "assignments": [
+      "core",
+      "school"
+    ],
+    "calendar": [
+      "core",
+      "school"
+    ],
+    "classbook": [
+      "core",
+      "school",
+      "rooms",
+      "timetable"
+    ],
+    "communication": [
+      "core",
+      "school"
+    ],
+    "forms": [
+      "core",
+      "school"
+    ],
+    "grading": [
+      "core",
+      "school"
+    ],
+    "reservations": [
+      "core",
+      "school",
+      "rooms"
+    ],
+    "rooms": [
+      "core",
+      "school"
+    ],
+    "school": [
+      "core"
+    ],
+    "timetable": [
+      "core",
+      "school",
+      "rooms"
+    ]
+  },
+  "planned": [
+    {
+      "id": "bakalari",
+      "name": "Bakaláři",
+      "purpose": "migration",
+      "category": "Převod dat do školy",
+      "scope": "Import osob a tříd z exportu Bakalářů.",
+      "limit": "Verzi exportu, rodinné vazby a opakovaný import bez duplicit."
+    },
+    {
+      "id": "edupage",
+      "name": "EduPage",
+      "purpose": "migration",
+      "category": "Převod dat do školy",
+      "scope": "Převod osob, tříd a vazeb mezi soubory EduPage.",
+      "limit": "Kódování souborů a zachování identifikátorů při změně třídy."
+    },
+    {
+      "id": "online",
+      "name": "Škola OnLine",
+      "purpose": "migration",
+      "category": "Převod dat do školy",
+      "scope": "Převod údajů o žácích a jejich zařazení do tříd ze Školy OnLine.",
+      "limit": "Platnost zařazení při přestupu nebo ukončení studia."
+    },
+    {
+      "id": "msmt",
+      "name": "MŠMT",
+      "purpose": "reporting",
+      "category": "Výkazy školní matriky",
+      "scope": "Příprava a kontrola výstupů pro konkrétní sběr MŠMT.",
+      "limit": "Verzi formátu, přílohy a přijetí výstupu pro daný sběr."
+    },
+    {
+      "id": "dipsy",
+      "name": "DiPSy",
+      "purpose": "admissions",
+      "category": "Přijímací řízení",
+      "scope": "Převod přihlášek a výsledků pro konkrétní kolo DiPSy.",
+      "limit": "Spárování uchazeče, oboru a kola i způsob předávání dat."
+    }
+  ]
+}

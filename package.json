@@ -4,10 +4,13 @@
   "private": true,
   "license": "MIT",
   "scripts": {
+    "predev": "node scripts/site-licenses.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/site-licenses.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "catalog:sync": "node scripts/sync-catalog.mjs",
     "brand:sync": "node scripts/sync-brand.mjs"
   },
   "dependencies": {

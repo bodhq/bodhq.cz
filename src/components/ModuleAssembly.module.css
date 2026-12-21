@@ -104,8 +104,15 @@
   }
 }
 
-@container (width < 16rem) {
-  .keypad {
+@container deck (width < 25rem) {
+  .keypad:not([data-examples]) {
+    --tilt: 0.55;
+  }
+}
+
+@container deck (width < 16rem) {
+  .keypad,
+  .keypad:not([data-examples]) {
     margin-inline: 5%;
     grid-template-columns: minmax(0, 1fr);
     --tilt: 0;

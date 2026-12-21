@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useState } from "react";
-import { agendas, setupCommands, links, requirements, type AgendaId } from "@/content/site";
+import { agendaContent, setupCommands, links, requirements, type AgendaId } from "@/content/site";
 import { Button } from "./Button";
 import { MotionDeck } from "./MotionDeck";
 import { AgendaKeypad } from "./ModuleAssembly";
@@ -9,9 +9,9 @@ import styles from "./InstallCommands.module.css";
 
 function InstallTerminal({ agenda }: { agenda: AgendaId }) {
   const [copyResult, setCopyResult] = useState<string>();
-  const selected = agendas.find((item) => item.id === agenda);
+  const selected = agendaContent[agenda];
   const names = [...requirements[agenda], agenda]
-    .map((id) => agendas.find((item) => item.id === id)?.name)
+    .map((id) => agendaContent[id as AgendaId].name)
     .join(", ");
 
   async function copy() {
@@ -45,7 +45,12 @@ function InstallTerminal({ agenda }: { agenda: AgendaId }) {
       </pre>
       <div className="copy-status">
         <span>Vybraný modul a jeho závislosti</span> <strong aria-live="polite">{names}</strong>
-        {selected && "guide" in selected && (
+        {agenda !== "core" && (
+          <a className="text-link" href={`/moduly#${agenda}`}>
+            Detail v katalogu →
+          </a>
+        )}
+        {selected.guide && (
           <a className="text-link" href={`${links.docs}/${selected.guide}/`}>
             Nápověda pro modul {selected.name} ↗
           </a>

@@ -18,7 +18,8 @@ for (const [from, to] of [
   ["apps/web/public/brand/apple-touch-icon.png", "public/brand/apple-touch-icon.png"],
   ["apps/web/public/favicon.ico", "public/favicon.ico"],
   ["apps/web/public/fonts/plus-jakarta-sans.ttf", "src/assets/plus-jakarta-sans.ttf"],
-  ["apps/web/public/fonts/OFL.txt", "src/assets/OFL.txt"],
+  ["apps/web/public/fonts/OFL.txt", "public/licenses/OFL.txt"],
+  ["LICENSE", "public/licenses/bod.txt"],
 ]) {
   await mkdir(dirname(resolve(root, to)), { recursive: true });
   await copyFile(resolve(source, from), resolve(root, to));

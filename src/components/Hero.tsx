@@ -6,7 +6,7 @@ export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-copy shell">
-        <p className="eyebrow">Od studentů, pro studenty.</p>
+        <p className="eyebrow">Maturitní projekt ve vývoji</p>
         <h1 id="hero-title">
           Nová generace
           <br />

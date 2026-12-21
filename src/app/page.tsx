@@ -24,7 +24,8 @@ export default function Home() {
           </h2>
           <p>
             Jdeš se podívat na zítřejší rozvrh a&nbsp;skončíš v&nbsp;roce 2005.
-            Známe to. K&nbsp;maturitě jsme proto vytvořili vlastní apku pro celou školu.
+            Známe to. Jsme Eliáš a&nbsp;Filip ze SPŠE Plzeň a&nbsp;k&nbsp;maturitě
+            vyvíjíme vlastní apku pro celou školu.
           </p>
         </header>
         <div className={styles.clockScene} aria-hidden="true">
@@ -67,12 +68,13 @@ export default function Home() {
           <p className="eyebrow">Pro školy</p>
           <h2 id="agendas-title">Stačí vám<br />jen rozvrh?</h2>
           <p className="agendas-intro">
-            Klidně. Každá škola si vybere, jestli přidá i&nbsp;známky, zprávy nebo třeba třídnici.
-            Celý školní informační systém má otevřený kód a&nbsp;běží na serveru školy.
+            K&nbsp;rozvrhu potřebujete evidenci školy a&nbsp;učebny. Další agendy si vyberete
+            podle potřeby. Otevřený kód si můžete vyzkoušet na vlastním počítači.
+            Dostupné funkce se liší podle verze.
           </p>
           <div className={styles.links} id="instalace">
-            <ButtonLink href={`${links.docs}/getting-started/modules/`}>
-              Jak vybrat moduly <span aria-hidden="true">↗</span>
+            <ButtonLink href="/moduly">
+              Prohlédnout moduly <span aria-hidden="true">→</span>
             </ButtonLink>
             <ButtonLink href="/vyvoj">Spustit lokálně <span aria-hidden="true">→</span></ButtonLink>
           </div>
@@ -82,7 +84,10 @@ export default function Home() {
       <section className={`shell section-heading ${styles.center} ${styles.community}`} aria-labelledby="community-title">
         <p className="eyebrow">Od studentů, pro studenty.</p>
         <h2 id="community-title">A co bys<br /><span>vybral ty?</span></h2>
-        <p>Co by v&nbsp;tvojí školní apce zůstalo a&nbsp;co by letělo jako první?</p>
+        <p>
+          Co by v&nbsp;tvojí školní apce zůstalo a&nbsp;co by letělo jako první?
+          Na Discord nám pošli svůj nápad bez jmen, fotek a&nbsp;údajů ze školy.
+        </p>
         <ButtonLink variant="primary" size="lg" href={links.discord}>
           Napsat na Discord <span aria-hidden="true">↗</span>
         </ButtonLink>

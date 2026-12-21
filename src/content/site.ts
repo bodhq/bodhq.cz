@@ -1,3 +1,5 @@
+import catalog from "./catalog.json";
+
 export const links = {
   docs: "https://docs.bodhq.cz",
   github: "https://github.com/bodhq/bod",
@@ -6,72 +8,72 @@ export const links = {
   tiktok: "https://www.tiktok.com/@bod_hq",
 };
 
-export const agendas = [
-  {
-    id: "school",
+export type AgendaId = keyof typeof catalog.requirements;
+
+type AgendaContent = {
+  name: string;
+  description: string;
+  guide?: string;
+};
+
+export const agendaContent: Record<AgendaId, AgendaContent> = {
+  school: {
     name: "Škola",
     description: "Založte třídy, rozdělte žáky do skupin a připravte nový školní rok.",
     guide: "getting-started/school-setup",
   },
-  {
-    id: "rooms",
+  rooms: {
     name: "Prostory",
     description: "Najděte volnou učebnu podle času výuky, typu místnosti a počtu žáků.",
     guide: "guides/rooms",
   },
-  {
-    id: "timetable",
+  timetable: {
     name: "Rozvrh",
     description: "Škola zadá učitele, skupiny a pravidla. Vygenerovaný návrh může ručně doladit.",
     guide: "guides/planning",
   },
-  {
-    id: "classbook",
+  classbook: {
     name: "Třídnice",
     description: "Učitel zapíše docházku a třídní učitel na stejném místě vyřídí omluvenky.",
     guide: "guides/journal",
   },
-  {
-    id: "assignments",
+  assignments: {
     name: "Úkoly",
     description: "Žák u zadání odevzdá práci a učitel mu tam nechá zpětnou vazbu.",
   },
-  {
-    id: "communication",
+  communication: {
     name: "Zprávy",
     description: "Třída má společnou konverzaci. Osobní dotaz může žák poslat učiteli soukromě.",
   },
-  {
-    id: "grading",
+  grading: {
     name: "Známky",
     description: "Učitel zveřejní hodnocení a žák u známky uvidí i její váhu.",
   },
-  {
-    id: "calendar",
+  calendar: {
     name: "Kalendář",
     description: "Školní akce se zobrazí třídám a skupinám, kterých se týkají.",
   },
-  {
-    id: "core",
+  forms: {
+    name: "Formuláře",
+    description: "Žák si odpověď uloží jako koncept. Po odeslání ji učitel najde u správné verze formuláře.",
+  },
+  reservations: {
+    name: "Rezervace",
+    description: "Při rezervaci učebny na celé pololetí předem uvidíte, ve kterých termínech už je obsazená.",
+  },
+  core: {
     name: "Jádro",
     description: "Nastavte, co žáci, rodiče a učitelé uvidí pod svým školním účtem.",
     guide: "getting-started/introduction",
   },
-] as const;
-
-export type AgendaId = (typeof agendas)[number]["id"];
-
-export const requirements: Record<AgendaId, AgendaId[]> = {
-  core: [],
-  assignments: ["core", "school"],
-  communication: ["core", "school"],
-  grading: ["core", "school"],
-  calendar: ["core", "school"],
-  school: ["core"],
-  rooms: ["core", "school"],
-  timetable: ["core", "school", "rooms"],
-  classbook: ["core", "school", "rooms", "timetable"],
 };
+
+export const agendas = (Object.keys(agendaContent) as AgendaId[]).map((id) => ({
+  id,
+  ...agendaContent[id],
+}));
+
+export const requirements: Record<AgendaId, readonly string[]> = catalog.requirements;
 
 export const setupCommands = [
   ["git", " clone ", links.github],

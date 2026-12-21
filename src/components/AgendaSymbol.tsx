@@ -26,6 +26,12 @@ const symbols = {
   calendar: (
     <path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M9 15l2 2 4-4" />
   ),
+  forms: (
+    <path d="M5 3h14v18H5zM8 8l1 1 2-2m2 1h3m-8 5h8m-8 4h5" />
+  ),
+  reservations: (
+    <path d="M11 20H4V5h16v6M8 3v4m8-4v4M4 10h16m2 7a5 5 0 1 1-10 0 5 5 0 0 1 10 0Zm-5-3v3l2 1" />
+  ),
   classbook: (
     <path d="M12 6c-2-2-6-2-10-1v14c4-1 8-1 10 1 2-2 6-2 10-1V5c-4-1-8-1-10 1Zm0 0v14M6 9h2m-2 4h2m8-4h2m-2 4h2" />
   ),

@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generuje scripts/site-licenses.mjs
+/public/licenses/site.txt
