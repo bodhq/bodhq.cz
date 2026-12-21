@@ -1,3 +1,4 @@
+import { communityIndex } from "../src/content/vendor/community-index.ts";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
@@ -44,6 +45,12 @@ function dependencies(id) {
 }
 
 const application = "apps/web/src/application";
+// kopii validatoru lze menit jen po kontrole, z ciziho stromu cteme vyhradne data
+const validator = "community-index.ts";
+const upstream = await readFile(resolve(source, application, "module-library", validator));
+const local = await readFile(resolve(root, "src/content/vendor", validator));
+if (!upstream.equals(local)) throw new Error("Změnil se kontrakt registru. Před synchronizací porovnejte obě verze.");
+const community = communityIndex(await read(`${application}/module-library/community.json`), modules.keys());
 const groups = await read(`${application}/module-library/plans.json`);
 const messages = await read(`${application}/i18n/plans-cs.json`);
 function message(key) {
@@ -71,6 +78,7 @@ const catalog = {
   modules: Object.fromEntries(entries),
   requirements: { core: [], ...Object.fromEntries(entries.map(([id]) => [id, dependencies(id)])) },
   planned,
+  community,
 };
 const output = resolve(root, "src/content/catalog.json");
 const content = JSON.stringify(catalog, null, 2) + "\n";

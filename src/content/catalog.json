@@ -150,5 +150,10 @@
       "scope": "Převod přihlášek a výsledků pro konkrétní kolo DiPSy.",
       "limit": "Spárování uchazeče, oboru a kola i způsob předávání dat."
     }
-  ]
+  ],
+  "community": {
+    "format": 1,
+    "releases": [],
+    "revision": 0
+  }
 }

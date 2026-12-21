@@ -24,7 +24,7 @@ export const pages = {
   "/moduly": {
     title: "Školní agendy a komunitní moduly | bod",
     shareTitle: "Které moduly bodu si můžete vyzkoušet?",
-    description: "Přehled školních agend ve zdrojovém kódu, jejich závislostí a plánovaných integrací.",
+    description: "Přehled školních agend ve zdrojovém kódu, jejich závislostí a komunitních modulů.",
     image: versionedAsset("/share/bod.jpg"),
     alt: "Bílé logo bod na tmavém pozadí.",
   },

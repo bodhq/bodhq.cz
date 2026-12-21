@@ -59,8 +59,18 @@ npm run catalog:sync -- ../bod
 npm run catalog:sync -- ../bod --check
 ```
 
-Skript čte pouze manifesty, seznam plánů a jejich české texty
-z `apps/web/src/application/i18n/plans-cs.json`. Kód agend se nespouští.
+Skript čte manifesty, plány, jejich české texty a veřejný přehled vydání
+`apps/web/src/application/module-library/community.json`. Soukromé návrhy do
+webu nepatří. Kód agend se nespouští. Při změně validátoru synchronizace
+skončí chybou. Porovnejte `src/content/vendor/community-index.ts` s původním
+souborem `apps/web/src/application/module-library/community-index.ts` v bodu.
+Po kontrole převezměte stejnou verzi a zopakujte oba příkazy.
+
+Každé vydání zobrazuje deklarovanou verzi jádra, licenci, vydavatele,
+závislosti a vlastní oprávnění. Přehled seskupuje verze podle identifikátoru
+modulu, zachovává stažená vydání a skrývá plán stejného ID. K aktualizaci
+přehledu včetně stažení vydání je potřeba nová synchronizace a sestavení.
+
 Při přidání agendy doplňte také krátký popis pro čtenáře webu
 v `src/content/site.ts` a ikonu v `src/components/AgendaSymbol.tsx`.
 Přehled přímých závislostí i výběr na stránce pro vývojáře vycházejí ze

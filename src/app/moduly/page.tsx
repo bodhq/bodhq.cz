@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "@/content/metadata";
 import { agendaContent, links } from "@/content/site";
+import { CommunityModules } from "@/components/CommunityModules";
 import catalog from "@/content/catalog.json";
 
 export const metadata = pageMetadata("/moduly");
@@ -19,10 +20,10 @@ export default function Modules() {
         </div>
         <div className="section-summary">
           <p>
-            Školní agendy jsou součástí bodu. Komunitní moduly mají
-            v budoucnu propojit bod s dalšími systémy. Zatím je nelze instalovat.
+            Školní agendy jsou součástí bodu. Komunitní moduly mohou
+            přidat další agendy i propojení s jinými systémy. Zatím je nelze instalovat.
           </p>
-          <a className="text-link" href="#komunita">Plánované integrace <span aria-hidden="true">↓</span></a>
+          <a className="text-link" href="#komunita">Komunitní moduly <span aria-hidden="true">↓</span></a>
         </div>
       </header>
       <section>
@@ -65,25 +66,7 @@ export default function Modules() {
       <section id="komunita">
         <h2>Komunitní moduly</h2>
         <div>
-          <p>
-            Jde o plánované integrace. Přenos dat zatím není ověřený.
-            Názvy označují zamýšlený zdroj nebo cíl dat. Nevyjadřují partnerství
-            ani schválení ze strany uvedených organizací.
-          </p>
-          <dl>
-            {catalog.planned.map(({ id, name, category, scope, limit }) => (
-              <div id={id} key={id}>
-                <dt>{name} <small>{category}</small></dt>
-                <dd>{scope}</dd>
-                <dd>
-                  <details>
-                    <summary>Co zbývá ověřit<span className="sr-only"> pro {name}</span></summary>
-                    <p>{limit}</p>
-                  </details>
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <CommunityModules />
           <p>
             Maturitní projekt vyvíjejí jen Eliáš Jan Procházka a Filip Nagy.
             Během zpracování práce externí příspěvky nepřijímáme.
