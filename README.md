@@ -45,10 +45,23 @@ npm run brand:sync -- ../bod
 The sync script converts the Tailwind `@theme` block to `:root` so that the
 shared button colors also resolve in plain CSS.
 The upstream token file is authoritative. Update the vendored file from that
-source rather than adding a second palette. Font licensing is in `src/assets/OFL.txt`.
+source rather than adding a second palette. Licences for the font and reused code are in `public/licenses/`.
 
 ## Publishing
 
 Build settings and automatic publishing are configured in the hosting project.
 `main` is the production branch; working branches receive preview deployments.
 See [Contributing](CONTRIBUTING.md).
+
+## Licence webu
+
+Příkazy `npm run dev` a `npm run build` připraví `/licenses/site.txt` z licence
+webu a oznámení knihoven v místní instalaci. Přehled zahrnuje také licence,
+které Next.js dodává se svými interními balíčky. Některé využívá jen při
+sestavení. Samotné spuštění `next build` přípravu přeskočí.
+
+Po aktualizaci Next.js ověřte přibalené knihovny a polyfill pro starší
+prohlížeče. Soubor `licenses/core-js-<verze>.txt` je nezměněný `LICENSE`
+z příslušného vydání [core-js](https://www.npmjs.com/package/core-js).
+Pokud se verze změní, doplňte odpovídající licenci. Před nasazením otevřete
+v náhledu všechny tři odkazy na licence na stránce `/soukromi`.

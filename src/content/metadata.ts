@@ -17,9 +17,16 @@ export const pages = {
     title: "Školní informační systém s otevřeným kódem",
     shareTitle: "Nová generace školních systémů",
     description:
-      "Rozvrh, známky, zprávy a úkoly v jedné aplikaci. Škola si vybere, které moduly potřebuje, a provozuje bod na vlastním serveru.",
+      "Eliáš a Filip ze SPŠE Plzeň vyvíjejí bod jako maturitní projekt. Prohlédněte si školní agendy nebo vyzkoušejte otevřený kód na vlastním počítači.",
     image: versionedAsset("/share/bod.jpg"),
     alt: "Bílé logo bod mezi dvěma skleněnými oblouky na tmavém pozadí.",
+  },
+  "/soukromi": {
+    title: "Soukromí a kontakt | bod",
+    shareTitle: "Kdo provozuje bodhq.cz",
+    description: "Autoři maturitního projektu bod, kontakt na provozovatele webu, informace o osobních údajích a licencích.",
+    image: versionedAsset("/share/bod.jpg"),
+    alt: "Bílé logo bod na tmavém pozadí.",
   },
   "/vyvoj": {
     title: "Lokální instalace a vývoj školního informačního systému",
