@@ -47,6 +47,27 @@ shared button colors also resolve in plain CSS.
 The upstream token file is authoritative. Update the vendored file from that
 source rather than adding a second palette. Licences for the font and reused code are in `public/licenses/`.
 
+## Katalog agend
+
+Stránka `/moduly` používá snímek veřejných názvů, závislostí a plánů z repozitáře bod.
+Pro obnovu použijte místní kopii se souborem
+`apps/web/src/application/module-library/plans.json`. Před zveřejněním porovnejte
+výstup s revizí, ze které chcete web sestavit.
+
+```sh
+npm run catalog:sync -- ../bod
+npm run catalog:sync -- ../bod --check
+```
+
+Skript čte pouze manifesty, seznam plánů a jejich české texty
+z `apps/web/src/application/i18n/plans-cs.json`. Kód agend se nespouští.
+Při přidání agendy doplňte také krátký popis pro čtenáře webu
+v `src/content/site.ts` a ikonu v `src/components/AgendaSymbol.tsx`.
+Přehled přímých závislostí i výběr na stránce pro vývojáře vycházejí ze
+stejných manifestů. Sestavení
+webu používá uložený soubor `src/content/catalog.json` bez přístupu ke škole.
+Zařazení do přehledu nedokládá dostupnost v instalačním balíčku.
+
 ## Publishing
 
 Build settings and automatic publishing are configured in the hosting project.

@@ -68,12 +68,13 @@ export default function Home() {
           <p className="eyebrow">Pro školy</p>
           <h2 id="agendas-title">Stačí vám<br />jen rozvrh?</h2>
           <p className="agendas-intro">
-            Klidně. Každá škola si vybere, jestli přidá i&nbsp;známky, zprávy nebo třeba třídnici.
-            Celý školní informační systém má otevřený kód a&nbsp;běží na serveru školy.
+            K&nbsp;rozvrhu potřebujete evidenci školy a&nbsp;učebny. Další agendy si vyberete
+            podle potřeby. Otevřený kód si můžete vyzkoušet na vlastním počítači.
+            Dostupné funkce se liší podle verze.
           </p>
           <div className={styles.links} id="instalace">
-            <ButtonLink href={`${links.docs}/getting-started/modules/`}>
-              Jak vybrat moduly <span aria-hidden="true">↗</span>
+            <ButtonLink href="/moduly">
+              Prohlédnout moduly <span aria-hidden="true">→</span>
             </ButtonLink>
             <ButtonLink href="/vyvoj">Spustit lokálně <span aria-hidden="true">→</span></ButtonLink>
           </div>

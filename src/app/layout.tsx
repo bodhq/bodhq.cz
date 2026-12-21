@@ -56,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </p>
           <nav aria-label="Odkazy v zápatí">
             <div>
+              <Link href="/moduly">Moduly</Link>
               <Link href="/soukromi">Soukromí a kontakt</Link>
               <a href={links.docs}>Nápověda</a>
               <Link href="/vyvoj">Pro vývojáře</Link>

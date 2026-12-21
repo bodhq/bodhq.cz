@@ -10,6 +10,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "catalog:sync": "node scripts/sync-catalog.mjs",
     "brand:sync": "node scripts/sync-brand.mjs"
   },
   "dependencies": {

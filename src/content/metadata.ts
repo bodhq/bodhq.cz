@@ -21,6 +21,13 @@ export const pages = {
     image: versionedAsset("/share/bod.jpg"),
     alt: "Bílé logo bod mezi dvěma skleněnými oblouky na tmavém pozadí.",
   },
+  "/moduly": {
+    title: "Školní agendy a komunitní moduly | bod",
+    shareTitle: "Které moduly bodu si můžete vyzkoušet?",
+    description: "Přehled školních agend ve zdrojovém kódu, jejich závislostí a plánovaných integrací.",
+    image: versionedAsset("/share/bod.jpg"),
+    alt: "Bílé logo bod na tmavém pozadí.",
+  },
   "/soukromi": {
     title: "Soukromí a kontakt | bod",
     shareTitle: "Kdo provozuje bodhq.cz",

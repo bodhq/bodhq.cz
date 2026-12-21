@@ -616,6 +616,17 @@ h3 {
 .info-page section p + p {
   margin-top: var(--bod-space-4);
 }
+.info-page dl {
+  margin: var(--bod-space-6) 0 0;
+}
+.info-page dl > div {
+  padding-block: var(--bod-space-4);
+  border-top: 1px solid var(--theme-border-subtle);
+}
+.info-page dt {
+  font-weight: var(--bod-type-semibold);
+  margin-bottom: var(--bod-space-1);
+}
 @media (width < 800px) {
   .project-note {
     text-align: left;
@@ -627,6 +638,9 @@ h3 {
     margin-inline: auto;
   }
 }
+.info-page dt span {
+  color: var(--color-brand-accessible);
+}
 .theme-reset {
   margin-block: var(--bod-space-5);
   display: flex;
@@ -634,4 +648,31 @@ h3 {
   align-items: center;
   gap: var(--bod-space-3);
   font-size: var(--bod-type-small);
+}
+
+.info-page :is(section, dl > div)[id] {
+  scroll-margin-block-start: var(--header-height);
+}
+.info-page dl > div:target dt {
+  color: var(--color-brand-accessible);
+}
+.info-page dt small {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--bod-type-small);
+  font-weight: var(--bod-type-medium);
+}
+.info-page .module-requirements > span:first-child {
+  display: block;
+}
+.info-page .module-requirements {
+  margin-top: var(--bod-space-2);
+  font-size: var(--bod-type-small);
+}
+.info-page summary {
+  cursor: pointer;
+  color: var(--color-text-primary);
+  font-size: var(--bod-type-small);
+  font-weight: var(--bod-type-semibold);
+  padding-block: var(--bod-space-2);
 }
