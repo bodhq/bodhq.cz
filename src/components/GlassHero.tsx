@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { mountTouchGlass } from "@/lib/touch-glass";
 import { mountArtwork } from "@/lib/glass-motion";
 import styles from "./GlassHero.module.css";
 
@@ -11,8 +12,9 @@ export function GlassHero() {
     const area = track.current;
     const copy = area?.previousElementSibling;
     if (!area || !copy) return;
-    const touch = matchMedia("(any-pointer: coarse), (max-width: 900px)");
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const animated = matchMedia("(prefers-reduced-motion: no-preference)");
+    const touch = matchMedia("(hover: none), (pointer: coarse), (pointer: none)");
+    const narrow = matchMedia("(max-width: 900px)");
     let dispose: (() => void) | undefined;
     let version = 0;
 
@@ -21,8 +23,12 @@ export function GlassHero() {
       const current = ++version;
       dispose?.();
       dispose = undefined;
-      if (reduced.matches) return;
+      if (!animated.matches) return;
       if (touch.matches) {
+        dispose = mountTouchGlass(area, copy);
+        return;
+      }
+      if (narrow.matches) {
         dispose = mountArtwork(area, copy);
         return;
       }
@@ -37,11 +43,13 @@ export function GlassHero() {
 
     setup();
     touch.addEventListener("change", setup);
-    reduced.addEventListener("change", setup);
+    narrow.addEventListener("change", setup);
+    animated.addEventListener("change", setup);
     return () => {
       version++;
       touch.removeEventListener("change", setup);
-      reduced.removeEventListener("change", setup);
+      narrow.removeEventListener("change", setup);
+      animated.removeEventListener("change", setup);
       dispose?.();
     };
   }, []);

@@ -161,6 +161,12 @@
     }
   }
 }
+.center[data-away] > p,
+.center[data-away] h2 span,
+.clockScene[data-away],
+.clockScene[data-away] .clock span::before {
+  animation: none;
+}
 @keyframes seconds {
   from { rotate: -110deg; }
   to { rotate: 250deg; }

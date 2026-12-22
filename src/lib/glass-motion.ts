@@ -4,7 +4,7 @@ function ease(from: number, to: number, value: number) {
 }
 
 // prevod kamery z glass-shader na samostatne roviny pro kompozitor
-function camera(offset: number) {
+export function camera(offset: number) {
   const t = .073 + .24 * offset + .42 * offset ** 2;
   const phase = t * 2 * Math.PI;
   const open = ease(.03, .52, t);
@@ -26,7 +26,7 @@ function camera(offset: number) {
   };
 }
 
-function lightAt(surface: string | null, t: number) {
+export function lightAt(surface: string | null, t: number) {
   // sirsi prechod udrzi mezisnimky i pri rychlem tahu
   const fill = Math.max(0, Math.min(1, (t - .63) / .33));
   switch (surface) {
@@ -37,6 +37,30 @@ function lightAt(surface: string | null, t: number) {
     default:
       return 1 - ease(.68, .94, t);
   }
+}
+
+export function measureCamera(area: HTMLElement, copy: Element) {
+  const { width, height } = area.firstElementChild!.getBoundingClientRect();
+  const copyHeight = copy.getBoundingClientRect().height;
+  const bounds = area.getBoundingClientRect();
+  const top = bounds.top + scrollY;
+  const distance = top + bounds.height - height;
+  const start = Math.min(distance - 1, Math.max(0, (top + copyHeight - .46 * distance) / .54));
+  const travel = distance - start;
+  area.style.setProperty("--head", `${top - start}px`);
+  const wide = Math.max(.78 * width, .8 * height);
+  const narrow = Math.min(1.08 * width, 1.24 * height);
+  const peak = .345 + .061 * ease(.55, 1.35, width / height);
+
+  function frame(offset: number) {
+    const span = wide + (narrow - wide) * ease(.25, .72, offset);
+    const pinned = Math.max(0, start + travel * offset - top);
+    const follow = pinned * (1 - ease(0, .31, offset)) * (1 - ease(.42, .54, copyHeight / height));
+    const intro = peak * span + copyHeight - .436 * height - follow;
+    const dy = intro * (1 - ease(.125, .57, offset));
+    return { span, dy };
+  }
+  return { width, height, start, travel, narrow, frame };
 }
 
 export function mountArtwork(area: HTMLElement, copy: Element) {
@@ -59,24 +83,12 @@ export function mountArtwork(area: HTMLElement, copy: Element) {
   }
 
   function resize() {
-    const { width, height } = stage.getBoundingClientRect();
-    const copyHeight = copy.getBoundingClientRect().height;
-    const bounds = area.getBoundingClientRect();
-    const top = bounds.top + scrollY;
-    const distance = top + bounds.height - height;
-    start = Math.min(distance - 1, Math.max(0, (top + copyHeight - .46 * distance) / .54));
-    travel = distance - start;
-    area.style.setProperty("--head", `${top - start}px`);
-    const wide = Math.max(.78 * width, .8 * height);
-    const narrow = Math.min(1.08 * width, 1.24 * height);
-    const peak = .345 + .061 * ease(.55, 1.35, width / height);
-
+    const layout = measureCamera(area, copy);
+    start = layout.start;
+    travel = layout.travel;
+    const { narrow } = layout;
     const motion = poses.map(({ offset, size, x, y, yaw, roll, pitch, gap, twist }) => {
-      const span = wide + (narrow - wide) * ease(.25, .72, offset);
-      const pinned = Math.max(0, start + travel * offset - top);
-      const follow = pinned * (1 - ease(0, .31, offset)) * (1 - ease(.42, .54, copyHeight / height));
-      const intro = peak * span + copyHeight - .436 * height - follow;
-      const dy = intro * (1 - ease(.125, .57, offset));
+      const { span, dy } = layout.frame(offset);
       const view = `translateY(${dy}px) scale(${size * span / narrow}) perspective(${narrow / .23}px) ` +
         `rotateZ(${-roll}rad) rotateY(${yaw}rad) rotateX(${-pitch}rad) `;
       return { offset, view, gap, twist, x, y };
