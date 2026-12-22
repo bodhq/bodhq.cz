@@ -53,13 +53,13 @@
   :global(.dark) .track[data-artwork] .stage [data-texture="4"] { content: url("/brand/glass/dark4.webp"); }
   .track[data-artwork] .stage [data-texture="5"] { content: url("/brand/glass/light5.webp"); }
   :global(.dark) .track[data-artwork] .stage [data-texture="5"] { content: url("/brand/glass/dark5.webp"); }
-  .track:is([data-artwork], [data-touch]) .stage .mark {
+  .track[data-artwork] .stage .mark {
     width: var(--hero-span);
     aspect-ratio: 27 / 16;
     background-color: var(--color-text-primary);
     mask: url("/brand/logo-black.svg") center / contain no-repeat;
   }
-  :global(.dark) .track:is([data-artwork], [data-touch]) .mark {
+  :global(.dark) .track[data-artwork] .mark {
     background-color: var(--bod-brand-lime);
   }
   @supports (animation-timeline: view()) and (animation-range: contain) {
@@ -99,7 +99,6 @@
   }
 }
 
-/* mobilni sklo ma jedinou kreslici plochu a ostre vektorove logo */
 /* kamera se ridi malym viewportem, kresba pokracuje i pod zasunutou listu */
 .track[data-touch] {
   overflow: clip;
@@ -107,10 +106,11 @@
 .track[data-touch] .stage {
   overflow: visible;
 }
-.track[data-touch] .stage canvas {
-  position: absolute;
-  inset: 0 0 auto;
-  height: calc(100lvh + max(96px, var(--safe-bottom)));
+/* na mobilu staci zadni a predni plocha skla a vektorove logo */
+.track[data-touch][data-artwork] .stage > [data-texture]:not([data-texture="0"], [data-texture="4"]) {
+  display: none;
+  content: normal;
+  animation: none;
 }
 
 @supports (animation-timeline: view()) and (animation-range: contain calc(100% - 1svh)) {
@@ -130,11 +130,6 @@
   to { transform: translateY(var(--travel)); }
 }
 
-.track[data-touch]:not([data-visible]) .stage {
+.track[data-touch]:not([data-artwork]) .stage {
   animation: none;
-}
-.track[data-touch] .stage .mark {
-  display: block;
-  opacity: 0;
-  width: calc(.717 * var(--hero-span));
 }

@@ -4,7 +4,7 @@ function ease(from: number, to: number, value: number) {
 }
 
 // prevod kamery z glass-shader na samostatne roviny pro kompozitor
-export function camera(offset: number) {
+function camera(offset: number) {
   const t = .073 + .24 * offset + .42 * offset ** 2;
   const phase = t * 2 * Math.PI;
   const open = ease(.03, .52, t);
@@ -26,7 +26,7 @@ export function camera(offset: number) {
   };
 }
 
-export function lightAt(surface: string | null, t: number) {
+function lightAt(surface: string | null, t: number) {
   // sirsi prechod udrzi mezisnimky i pri rychlem tahu
   const fill = Math.max(0, Math.min(1, (t - .63) / .33));
   switch (surface) {
@@ -39,7 +39,7 @@ export function lightAt(surface: string | null, t: number) {
   }
 }
 
-export function measureCamera(area: HTMLElement, copy: Element) {
+function measureCamera(area: HTMLElement, copy: Element) {
   const { width, height } = area.firstElementChild!.getBoundingClientRect();
   const copyHeight = copy.getBoundingClientRect().height;
   const bounds = area.getBoundingClientRect();
@@ -60,7 +60,7 @@ export function measureCamera(area: HTMLElement, copy: Element) {
     const dy = intro * (1 - ease(.125, .57, offset));
     return { span, dy };
   }
-  return { width, height, start, travel, narrow, frame };
+  return { start, travel, narrow, frame };
 }
 
 export function mountArtwork(area: HTMLElement, copy: Element) {
@@ -69,7 +69,8 @@ export function mountArtwork(area: HTMLElement, copy: Element) {
   const native =
     CSS.supports("animation-timeline: view()") && CSS.supports("animation-range: contain");
   const layers = Array.from(stage.children);
-  const animations = layers.flatMap(layer => layer.getAnimations());
+  const animations = layers.map(layer => layer.getAnimations()[0]);
+  const active = animations.filter(Boolean);
   const poses = Array.from({ length: 49 }, (_, i) => camera(i / 48));
   let start = 0;
   let travel = 1;
@@ -79,7 +80,7 @@ export function mountArtwork(area: HTMLElement, copy: Element) {
     const position = Math.min(1, Math.max(0, (scrollY - start) / travel));
     if (last === position) return;
     last = position;
-    for (const animation of animations) animation.currentTime = position * 1000;
+    for (const animation of active) animation.currentTime = position * 1000;
   }
 
   function resize() {
@@ -95,7 +96,7 @@ export function mountArtwork(area: HTMLElement, copy: Element) {
     });
 
     layers.forEach((layer, i) => {
-      const effect = layer.getAnimations()[0]?.effect;
+      const effect = animations[i]?.effect;
       if (!(effect instanceof KeyframeEffect)) return;
       const surface = layer.getAttribute("data-light");
       const depth = surface ? 3.5 : i - 3.5;
@@ -109,12 +110,26 @@ export function mountArtwork(area: HTMLElement, copy: Element) {
     if (!native) scroll();
   }
 
-  const layout = new ResizeObserver(resize);
+  // pri pohybu listy safari nemenime klicove snimky v kazdem kroku
+  let timer = 0;
+  let width = area.clientWidth;
+  function scheduleResize() {
+    window.clearTimeout(timer);
+    if (area.clientWidth !== width) {
+      width = area.clientWidth;
+      resize();
+    } else {
+      timer = window.setTimeout(resize, 180);
+    }
+  }
+  resize();
+  const layout = new ResizeObserver(scheduleResize);
   layout.observe(copy);
   layout.observe(area);
   if (!native) window.addEventListener("scroll", scroll, { passive: true });
   return () => {
     window.removeEventListener("scroll", scroll);
+    window.clearTimeout(timer);
     layout.disconnect();
     delete area.dataset.artwork;
     area.style.removeProperty("--head");
