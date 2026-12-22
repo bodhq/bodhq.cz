@@ -41,18 +41,30 @@
     aspect-ratio: 3 / 2;
     animation: camera 1s linear both paused;
   }
-  .track[data-artwork] .stage [data-texture="0"] { content: url("/brand/glass/light0.webp"); }
-  :global(.dark) .track[data-artwork] .stage [data-texture="0"] { content: url("/brand/glass/dark0.webp"); }
-  .track[data-artwork] .stage [data-texture="1"] { content: url("/brand/glass/light1.webp"); }
-  :global(.dark) .track[data-artwork] .stage [data-texture="1"] { content: url("/brand/glass/dark1.webp"); }
-  .track[data-artwork] .stage [data-texture="2"] { content: url("/brand/glass/light2.webp"); }
-  :global(.dark) .track[data-artwork] .stage [data-texture="2"] { content: url("/brand/glass/dark2.webp"); }
-  .track[data-artwork] .stage [data-texture="3"] { content: url("/brand/glass/light3.webp"); }
-  :global(.dark) .track[data-artwork] .stage [data-texture="3"] { content: url("/brand/glass/dark3.webp"); }
-  .track[data-artwork] .stage [data-texture="4"] { content: url("/brand/glass/light4.webp"); }
-  :global(.dark) .track[data-artwork] .stage [data-texture="4"] { content: url("/brand/glass/dark4.webp"); }
-  .track[data-artwork] .stage [data-texture="5"] { content: url("/brand/glass/light5.webp"); }
-  :global(.dark) .track[data-artwork] .stage [data-texture="5"] { content: url("/brand/glass/dark5.webp"); }
+  .track[data-artwork]:not([data-touch]) .stage [data-texture="0"] { content: url("/brand/glass/light0.webp"); }
+  :global(.dark) .track[data-artwork]:not([data-touch]) .stage [data-texture="0"] { content: url("/brand/glass/dark0.webp"); }
+  .track[data-artwork]:not([data-touch]) .stage [data-texture="1"] { content: url("/brand/glass/light1.webp"); }
+  :global(.dark) .track[data-artwork]:not([data-touch]) .stage [data-texture="1"] { content: url("/brand/glass/dark1.webp"); }
+  .track[data-artwork]:not([data-touch]) .stage [data-texture="2"] { content: url("/brand/glass/light2.webp"); }
+  :global(.dark) .track[data-artwork]:not([data-touch]) .stage [data-texture="2"] { content: url("/brand/glass/dark2.webp"); }
+  .track[data-artwork]:not([data-touch]) .stage [data-texture="3"] { content: url("/brand/glass/light3.webp"); }
+  :global(.dark) .track[data-artwork]:not([data-touch]) .stage [data-texture="3"] { content: url("/brand/glass/dark3.webp"); }
+  .track[data-artwork]:not([data-touch]) .stage [data-texture="4"] { content: url("/brand/glass/light4.webp"); }
+  :global(.dark) .track[data-artwork]:not([data-touch]) .stage [data-texture="4"] { content: url("/brand/glass/dark4.webp"); }
+  .track[data-artwork]:not([data-touch]) .stage [data-texture="5"] { content: url("/brand/glass/light5.webp"); }
+  :global(.dark) .track[data-artwork]:not([data-touch]) .stage [data-texture="5"] { content: url("/brand/glass/dark5.webp"); }
+  .track[data-artwork][data-touch] .stage [data-texture="0"] { content: url("/brand/glass/mobile/light0.webp"); }
+  :global(.dark) .track[data-artwork][data-touch] .stage [data-texture="0"] { content: url("/brand/glass/mobile/dark0.webp"); }
+  .track[data-artwork][data-touch] .stage [data-texture="1"] { content: url("/brand/glass/mobile/light1.webp"); }
+  :global(.dark) .track[data-artwork][data-touch] .stage [data-texture="1"] { content: url("/brand/glass/mobile/dark1.webp"); }
+  .track[data-artwork][data-touch] .stage [data-texture="2"] { content: url("/brand/glass/mobile/light2.webp"); }
+  :global(.dark) .track[data-artwork][data-touch] .stage [data-texture="2"] { content: url("/brand/glass/mobile/dark2.webp"); }
+  .track[data-artwork][data-touch] .stage [data-texture="3"] { content: url("/brand/glass/mobile/light3.webp"); }
+  :global(.dark) .track[data-artwork][data-touch] .stage [data-texture="3"] { content: url("/brand/glass/mobile/dark3.webp"); }
+  .track[data-artwork][data-touch] .stage [data-texture="4"] { content: url("/brand/glass/mobile/light4.webp"); }
+  :global(.dark) .track[data-artwork][data-touch] .stage [data-texture="4"] { content: url("/brand/glass/mobile/dark4.webp"); }
+  .track[data-artwork][data-touch] .stage [data-texture="5"] { content: url("/brand/glass/mobile/light5.webp"); }
+  :global(.dark) .track[data-artwork][data-touch] .stage [data-texture="5"] { content: url("/brand/glass/mobile/dark5.webp"); }
   .track[data-artwork] .stage .mark {
     width: var(--hero-span);
     aspect-ratio: 27 / 16;
@@ -106,13 +118,6 @@
 .track[data-touch] .stage {
   overflow: visible;
 }
-/* na mobilu staci zadni a predni plocha skla a vektorove logo */
-.track[data-touch][data-artwork] .stage > [data-texture]:not([data-texture="0"], [data-texture="4"]) {
-  display: none;
-  content: normal;
-  animation: none;
-}
-
 @supports (animation-timeline: view()) and (animation-range: contain calc(100% - 1svh)) {
   /* safari pouziva sticky obsah pro podklad listy, posuneme proto bezny obsah */
   .track[data-touch] {
