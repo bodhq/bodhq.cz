@@ -49,17 +49,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <footer className="site-footer shell">
           <p className="footer-brand">
-            <Link href="/" className="footer-wordmark" aria-label="bod, úvodní stránka">
+            <Link prefetch={false} href="/" className="footer-wordmark" aria-label="bod, úvodní stránka">
               <BrandName />
             </Link>
             <span>Maturitní projekt ve vývoji.</span>
           </p>
           <nav aria-label="Odkazy v zápatí">
             <div>
-              <Link href="/moduly">Moduly</Link>
-              <Link href="/soukromi">Soukromí a kontakt</Link>
+              <Link prefetch={false} href="/moduly">Moduly</Link>
+              <Link prefetch={false} href="/soukromi">Soukromí a kontakt</Link>
               <a href={links.docs}>Nápověda</a>
-              <Link href="/vyvoj">Pro vývojáře</Link>
+              <Link prefetch={false} href="/vyvoj">Pro vývojáře</Link>
               <a href={links.github}>GitHub</a>
             </div>
             <div>

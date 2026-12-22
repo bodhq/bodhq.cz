@@ -21,7 +21,7 @@
 .stage > div {
   display: none;
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .track {
     grid-area: 1 / 1;
     --travel: 112svh;
@@ -33,15 +33,6 @@
     position: sticky;
     top: 0;
     height: 100svh;
-  }
-  /* sklo pokracuje pod listy, ale draha kamery nezavisi na jejich vysce */
-  @media (any-pointer: coarse) {
-    .track[data-artwork] {
-      overflow: clip;
-    }
-    .track[data-artwork] .stage {
-      overflow: visible;
-    }
   }
   .track[data-artwork] .stage > div {
     display: block;
@@ -78,19 +69,6 @@
       animation-timeline: --hero-scroll;
       animation-range: contain calc(100% - 2 * var(--hero-lift)) contain 100%;
     }
-    /* safari vzorkuje sticky vrstvy u spodni listy. posun patri obsahu stranky */
-    @media (any-pointer: coarse) {
-      .track[data-artwork] {
-        view-timeline-name: --hero-scroll, --hero-pin;
-        view-timeline-inset: var(--head, 0px) calc(100% - 100svh), 0 calc(100% - 100svh);
-      }
-      .track[data-artwork] .stage {
-        position: relative;
-        animation: pin-stage linear both, release-mark cubic-bezier(.3333, 0, .6667, .3333) both;
-        animation-timeline: --hero-pin, --hero-scroll;
-        animation-range: contain, contain calc(100% - 2 * var(--hero-lift)) contain 100%;
-      }
-    }
     .track[data-artwork] .stage > div {
       animation-duration: auto;
       animation-play-state: running;
@@ -98,9 +76,6 @@
       animation-range: contain;
     }
   }
-}
-@keyframes pin-stage {
-  to { transform: translateY(var(--travel)); }
 }
 @keyframes release-mark {
   to { translate: 0 calc(-1 * var(--hero-lift)); }
@@ -115,7 +90,7 @@
   .track { display: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (hover: none), (pointer: coarse), (pointer: none), (prefers-reduced-motion: reduce) {
   .stage {
     background: url("/brand/glass-light.webp") center / contain no-repeat;
   }

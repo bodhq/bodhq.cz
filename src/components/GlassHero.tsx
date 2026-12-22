@@ -11,8 +11,9 @@ export function GlassHero() {
     const area = track.current;
     const copy = area?.previousElementSibling;
     if (!area || !copy) return;
-    const touch = matchMedia("(any-pointer: coarse), (max-width: 900px)");
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    // na dotykovem displeji ponechame jedinou hotovou kresbu z css
+    const animated = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const narrow = matchMedia("(max-width: 900px)");
     let dispose: (() => void) | undefined;
     let version = 0;
 
@@ -21,8 +22,8 @@ export function GlassHero() {
       const current = ++version;
       dispose?.();
       dispose = undefined;
-      if (reduced.matches) return;
-      if (touch.matches) {
+      if (!animated.matches) return;
+      if (narrow.matches) {
         dispose = mountArtwork(area, copy);
         return;
       }
@@ -36,12 +37,12 @@ export function GlassHero() {
     }
 
     setup();
-    touch.addEventListener("change", setup);
-    reduced.addEventListener("change", setup);
+    narrow.addEventListener("change", setup);
+    animated.addEventListener("change", setup);
     return () => {
       version++;
-      touch.removeEventListener("change", setup);
-      reduced.removeEventListener("change", setup);
+      narrow.removeEventListener("change", setup);
+      animated.removeEventListener("change", setup);
       dispose?.();
     };
   }, []);

@@ -33,7 +33,7 @@
   color: var(--color-text-secondary);
   text-wrap: pretty;
 }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+@media (scripting: enabled) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .project {
     /* kamera konci v meritku .717, logo ma pomer stran 27 ku 16 */
     --below-mark: calc(50svh - var(--hero-span) * .717 * 8 / 27 + var(--hero-lift));
@@ -149,7 +149,7 @@
   background: var(--bod-light-text-muted);
   rotate: -50deg;
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .clock {
       view-timeline-name: --sunday;
