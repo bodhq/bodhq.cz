@@ -100,6 +100,36 @@
 }
 
 /* mobilni sklo ma jedinou kreslici plochu a ostre vektorove logo */
+/* kamera se ridi malym viewportem, kresba pokracuje i pod zasunutou listu */
+.track[data-touch] {
+  overflow: clip;
+}
+.track[data-touch] .stage {
+  overflow: visible;
+}
+.track[data-touch] .stage canvas {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(100lvh + max(96px, var(--safe-bottom)));
+}
+
+@supports (animation-timeline: view()) and (animation-range: contain calc(100% - 1svh)) {
+  /* safari pouziva sticky obsah pro podklad listy, posuneme proto bezny obsah */
+  .track[data-touch] {
+    view-timeline-name: --hero-scroll, --hero-pin;
+    view-timeline-inset: var(--head, 0px) calc(100% - 100svh), 0 calc(100% - 100svh);
+  }
+  .track[data-touch] .stage {
+    position: relative;
+    animation: pin-stage linear both, release-mark cubic-bezier(.3333, 0, .6667, .3333) both;
+    animation-timeline: --hero-pin, --hero-scroll;
+    animation-range: contain, contain calc(100% - 2 * var(--hero-lift)) contain 100%;
+  }
+}
+@keyframes pin-stage {
+  to { transform: translateY(var(--travel)); }
+}
+
 .track[data-touch]:not([data-visible]) .stage {
   animation: none;
 }
