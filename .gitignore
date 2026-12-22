@@ -42,3 +42,6 @@ next-env.d.ts
 
 # generuje scripts/site-licenses.mjs
 /public/licenses/site.txt
+
+# generuje scripts/glass-textures.mjs
+/public/brand/glass/mobile/

@@ -4,9 +4,9 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "predev": "node scripts/site-licenses.mjs",
+    "predev": "node scripts/site-licenses.mjs && node scripts/glass-textures.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/site-licenses.mjs",
+    "prebuild": "node scripts/site-licenses.mjs && node scripts/glass-textures.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -24,6 +24,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
+    "sharp": "0.35.5",
     "typescript": "^5"
   },
   "engines": {
