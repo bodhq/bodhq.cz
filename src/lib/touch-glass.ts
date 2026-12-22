@@ -19,7 +19,9 @@ export function mountTouchGlass(area: HTMLElement, copy: Element) {
     const ctx = context;
     area.dataset.visible = "";
     stage.prepend(canvas);
-    let layout = measureCamera(area, copy);
+    let layout: ReturnType<typeof measureCamera>;
+    let surfaceHeight = 0;
+    let resizeTimer = 0;
     let pending = 0;
     let last = -1;
     const layers = [new Image(), new Image()];
@@ -28,7 +30,7 @@ export function mountTouchGlass(area: HTMLElement, copy: Element) {
       pending = 0;
       const { width, height, start, travel } = layout;
       const t = Math.max(0, Math.min(1, (scrollY - start) / travel));
-      if (last === t || !width || !height) return;
+      if (last === t || !width || !height || !surfaceHeight) return;
       last = t;
       const { span, dy } = layout.frame(t);
       const { size, x, y, roll, yaw, pitch, gap, twist } = camera(t);
@@ -44,7 +46,7 @@ export function mountTouchGlass(area: HTMLElement, copy: Element) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const alpha = lightAt(null, t);
       if (!ready || !alpha) return;
-      ctx.scale(canvas.width / width, canvas.height / height);
+      ctx.scale(canvas.width / width, canvas.height / surfaceHeight);
       ctx.translate(width / 2, height / 2 + dy);
       ctx.rotate(-roll);
       ctx.globalAlpha = alpha;
@@ -69,10 +71,26 @@ export function mountTouchGlass(area: HTMLElement, copy: Element) {
     function resize() {
       layout = measureCamera(area, copy);
       const { width, height } = layout;
-      const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(pixelBudget / (width * height)));
-      canvas.width = Math.floor(width * ratio);
-      canvas.height = Math.floor(height * ratio);
-      refresh();
+      surfaceHeight = canvas.getBoundingClientRect().height;
+      if (!width || !height || !surfaceHeight) return;
+      const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(pixelBudget / (width * surfaceHeight)));
+      const pixelsX = Math.floor(width * ratio);
+      const pixelsY = Math.floor(surfaceHeight * ratio);
+      // i zapis stejneho rozmeru smaze obsah platna
+      if (canvas.width !== pixelsX) canvas.width = pixelsX;
+      if (canvas.height !== pixelsY) canvas.height = pixelsY;
+      cancelAnimationFrame(pending);
+      last = -1;
+      draw();
+    }
+    function scheduleResize() {
+      window.clearTimeout(resizeTimer);
+      if (canvas.clientWidth !== Math.round(layout.width)) {
+        resize();
+        return;
+      }
+      // pri pohybu listy zachovame pamet platna az do ustaleni vysky
+      resizeTimer = window.setTimeout(resize, 180);
     }
     function theme() {
       const mode = document.documentElement.classList.contains("dark") ? "dark" : "light";
@@ -81,9 +99,10 @@ export function mountTouchGlass(area: HTMLElement, copy: Element) {
         image.src = `/brand/glass/${mode}${index * 4}.webp`;
       });
     }
-    const sizes = new ResizeObserver(resize);
+    const sizes = new ResizeObserver(scheduleResize);
     sizes.observe(copy);
     sizes.observe(stage);
+    sizes.observe(canvas);
     const colors = new MutationObserver(theme);
     colors.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     theme();
@@ -92,6 +111,7 @@ export function mountTouchGlass(area: HTMLElement, copy: Element) {
     return () => {
       window.removeEventListener("scroll", request);
       sizes.disconnect();
+      window.clearTimeout(resizeTimer);
       colors.disconnect();
       cancelAnimationFrame(pending);
       for (const image of layers) {
