@@ -21,7 +21,7 @@
 .stage > div {
   display: none;
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .track {
     grid-area: 1 / 1;
     --travel: 112svh;
@@ -41,25 +41,25 @@
     aspect-ratio: 3 / 2;
     animation: camera 1s linear both paused;
   }
-  .stage [data-texture="0"] { content: url("/brand/glass/light0.webp"); }
-  :global(.dark) .stage [data-texture="0"] { content: url("/brand/glass/dark0.webp"); }
-  .stage [data-texture="1"] { content: url("/brand/glass/light1.webp"); }
-  :global(.dark) .stage [data-texture="1"] { content: url("/brand/glass/dark1.webp"); }
-  .stage [data-texture="2"] { content: url("/brand/glass/light2.webp"); }
-  :global(.dark) .stage [data-texture="2"] { content: url("/brand/glass/dark2.webp"); }
-  .stage [data-texture="3"] { content: url("/brand/glass/light3.webp"); }
-  :global(.dark) .stage [data-texture="3"] { content: url("/brand/glass/dark3.webp"); }
-  .stage [data-texture="4"] { content: url("/brand/glass/light4.webp"); }
-  :global(.dark) .stage [data-texture="4"] { content: url("/brand/glass/dark4.webp"); }
-  .stage [data-texture="5"] { content: url("/brand/glass/light5.webp"); }
-  :global(.dark) .stage [data-texture="5"] { content: url("/brand/glass/dark5.webp"); }
-  .track[data-artwork] .stage .mark {
+  .track[data-artwork] .stage [data-texture="0"] { content: url("/brand/glass/light0.webp"); }
+  :global(.dark) .track[data-artwork] .stage [data-texture="0"] { content: url("/brand/glass/dark0.webp"); }
+  .track[data-artwork] .stage [data-texture="1"] { content: url("/brand/glass/light1.webp"); }
+  :global(.dark) .track[data-artwork] .stage [data-texture="1"] { content: url("/brand/glass/dark1.webp"); }
+  .track[data-artwork] .stage [data-texture="2"] { content: url("/brand/glass/light2.webp"); }
+  :global(.dark) .track[data-artwork] .stage [data-texture="2"] { content: url("/brand/glass/dark2.webp"); }
+  .track[data-artwork] .stage [data-texture="3"] { content: url("/brand/glass/light3.webp"); }
+  :global(.dark) .track[data-artwork] .stage [data-texture="3"] { content: url("/brand/glass/dark3.webp"); }
+  .track[data-artwork] .stage [data-texture="4"] { content: url("/brand/glass/light4.webp"); }
+  :global(.dark) .track[data-artwork] .stage [data-texture="4"] { content: url("/brand/glass/dark4.webp"); }
+  .track[data-artwork] .stage [data-texture="5"] { content: url("/brand/glass/light5.webp"); }
+  :global(.dark) .track[data-artwork] .stage [data-texture="5"] { content: url("/brand/glass/dark5.webp"); }
+  .track:is([data-artwork], [data-touch]) .stage .mark {
     width: var(--hero-span);
     aspect-ratio: 27 / 16;
     background-color: var(--color-text-primary);
     mask: url("/brand/logo-black.svg") center / contain no-repeat;
   }
-  :global(.dark) .track[data-artwork] .mark {
+  :global(.dark) .track:is([data-artwork], [data-touch]) .mark {
     background-color: var(--bod-brand-lime);
   }
   @supports (animation-timeline: view()) and (animation-range: contain) {
@@ -90,11 +90,21 @@
   .track { display: none; }
 }
 
-@media (hover: none), (pointer: coarse), (pointer: none), (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   .stage {
     background: url("/brand/glass-light.webp") center / contain no-repeat;
   }
   :global(.dark) .stage {
     background-image: url("/brand/glass-dark.webp");
   }
+}
+
+/* mobilni sklo ma jedinou kreslici plochu a ostre vektorove logo */
+.track[data-touch]:not([data-visible]) .stage {
+  animation: none;
+}
+.track[data-touch] .stage .mark {
+  display: block;
+  opacity: 0;
+  width: calc(.717 * var(--hero-span));
 }

@@ -16,7 +16,7 @@ export default function Home() {
       />
       <Hero />
       <section id="projekt" className={styles.project} aria-labelledby="project-title">
-        <header className={`shell ${styles.center}`}>
+        <header data-scroll-scene="" className={`shell ${styles.center}`}>
           <p className="eyebrow">Neděle, 20:05</p>
           <h2 id="project-title">
             <span>Do školy musíš.</span>{" "}
@@ -28,7 +28,7 @@ export default function Home() {
             vyvíjíme vlastní apku pro celou školu.
           </p>
         </header>
-        <div className={styles.clockScene} aria-hidden="true">
+        <div data-scroll-scene="" className={styles.clockScene} aria-hidden="true">
           <div className={styles.clock}>
             <span />
           </div>
