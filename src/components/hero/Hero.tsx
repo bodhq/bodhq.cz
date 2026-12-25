@@ -1,11 +1,11 @@
 import { links } from "@/content/site";
-import { ButtonLink } from "./Button";
+import { ButtonLink } from "../Button";
 import { GlassHero } from "./GlassHero";
 
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-copy shell">
+      <GlassHero>
         <p className="eyebrow">Maturitní projekt ve vývoji</p>
         <h1 id="hero-title">
           Nová generace
@@ -20,8 +20,7 @@ export function Hero() {
             O projektu <span aria-hidden="true">↓</span>
           </ButtonLink>
         </div>
-      </div>
-      <GlassHero />
+      </GlassHero>
     </section>
   );
 }

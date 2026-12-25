@@ -3,8 +3,8 @@
 import { useId, useState } from "react";
 import { agendas, requirements, type AgendaId } from "@/content/site";
 import { AgendaSymbol } from "./AgendaSymbol";
-import { Button } from "./Button";
-import { MotionDeck } from "./MotionDeck";
+import { Button } from "../Button";
+import { MotionDeck } from "../MotionDeck";
 import styles from "./ModuleAssembly.module.css";
 
 const examples = agendas.filter(({ id }) => id !== "core" && id !== "school" && id !== "rooms");
