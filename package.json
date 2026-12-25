@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "eslint",
     "catalog:sync": "node scripts/sync-catalog.mjs",
+    "sources:check": "node scripts/check-sources.mjs",
     "brand:sync": "node scripts/sync-brand.mjs"
   },
   "dependencies": {
