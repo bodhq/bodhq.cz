@@ -1,6 +1,6 @@
 import { ButtonLink } from "@/components/Button";
-import { Hero } from "@/components/Hero";
-import { ModuleAssembly } from "@/components/ModuleAssembly";
+import { Hero } from "@/components/hero/Hero";
+import { ModuleAssembly } from "@/components/catalog/ModuleAssembly";
 import { links } from "@/content/site";
 import { pageMetadata, website } from "@/content/metadata";
 import styles from "./page.module.css";

@@ -86,3 +86,16 @@ prohlížeče. Soubor `licenses/core-js-<verze>.txt` je nezměněný `LICENSE`
 z příslušného vydání [core-js](https://www.npmjs.com/package/core-js).
 Pokud se verze změní, doplňte odpovídající licenci. Před nasazením otevřete
 v náhledu všechny tři odkazy na licence na stránce `/soukromi`.
+
+## Kontrola původu dat a vzhledu
+
+Soubor `scripts/sources.json` uvádí samostatnou revizi bodu pro vzhled a pro
+katalog. Příkaz `npm run sources:check` načte obě revize z GitHubu do dočasných
+adresářů. Bez sítě použijte `npm run sources:check -- ../bod`, pokud místní
+repozitář obsahuje oba commity. Kontrola nemění soubory webu ani pracovní strom
+bodu. Sestavení webu zůstává na této kontrole nezávislé.
+
+Při změně vzhledu spusťte `npm run brand:sync -- ../bod`, u katalogu
+`npm run catalog:sync -- ../bod`. Do příslušného pole zapište úplný hash
+veřejně dostupného commitu a znovu spusťte kontrolu. Pro porovnání s aktuální
+pracovní kopií přidejte za cestu v příkazu synchronizace přepínač `--check`.

@@ -1,5 +1,5 @@
 import type { AgendaId } from "@/content/site";
-import { BrandName } from "./BrandName";
+import { BrandName } from "../BrandName";
 
 const symbols = {
   school: (

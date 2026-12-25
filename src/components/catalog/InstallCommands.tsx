@@ -2,8 +2,8 @@
 
 import { Fragment, useState } from "react";
 import { agendaContent, setupCommands, links, requirements, type AgendaId } from "@/content/site";
-import { Button } from "./Button";
-import { MotionDeck } from "./MotionDeck";
+import { Button } from "../Button";
+import { MotionDeck } from "../MotionDeck";
 import { AgendaKeypad } from "./ModuleAssembly";
 import styles from "./InstallCommands.module.css";
 

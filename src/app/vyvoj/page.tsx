@@ -2,7 +2,7 @@ import { pageMetadata } from "@/content/metadata";
 import { ButtonLink } from "@/components/Button";
 import { MotionDeck } from "@/components/MotionDeck";
 import { BrandName } from "@/components/BrandName";
-import { InstallCommands } from "@/components/InstallCommands";
+import { InstallCommands } from "@/components/catalog/InstallCommands";
 import { links } from "@/content/site";
 
 export const metadata = pageMetadata("/vyvoj");
