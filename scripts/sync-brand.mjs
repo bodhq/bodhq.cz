@@ -1,15 +1,14 @@
-import { readFile, writeFile, copyFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
-const source = resolve(process.argv[2] ?? resolve(root, "../bod"));
-const tokens = await readFile(resolve(source, "packages/core-web/src/ui/styles/tokens.css"), "utf8");
-await writeFile(resolve(root, "src/styles/vendor/bod-tokens.css"), tokens.replace(/@theme\s*\{/, ":root {"));
-await copyFile(
-  resolve(source, "packages/core-web/src/ui/styles/buttons.css"),
-  resolve(root, "src/styles/vendor/bod-buttons.css"),
-);
+const args = process.argv.slice(2);
+const source = resolve(args.find((arg) => arg !== "--check") ?? resolve(root, "../bod"));
+const check = args.includes("--check");
+const files = new Map();
+
 for (const [from, to] of [
+  ["packages/core-web/src/ui/styles/buttons.css", "src/styles/vendor/bod-buttons.css"],
   ["packages/core-web/src/ui/actions/button-interactions.ts", "src/lib/vendor/button-interactions.ts"],
   ["apps/web/public/brand/logo-black.svg", "public/brand/logo-black.svg"],
   ["apps/web/public/brand/logo-white.svg", "public/brand/logo-white.svg"],
@@ -21,9 +20,28 @@ for (const [from, to] of [
   ["apps/web/public/fonts/OFL.txt", "public/licenses/OFL.txt"],
   ["LICENSE", "public/licenses/bod.txt"],
 ]) {
-  await mkdir(dirname(resolve(root, to)), { recursive: true });
-  await copyFile(resolve(source, from), resolve(root, to));
+  files.set(to, await readFile(resolve(source, from)));
 }
 
-const svg = await readFile(resolve(source, "apps/web/public/brand/logo-black.svg"), "utf8");
-await writeFile(resolve(root, "src/assets/brand-mark.json"), JSON.stringify({ svg }) + "\n");
+const tokens = await readFile(resolve(source, "packages/core-web/src/ui/styles/tokens.css"), "utf8");
+if (!/@theme\s*\{/.test(tokens)) throw new Error("Chybí blok @theme.");
+files.set("src/styles/vendor/bod-tokens.css", Buffer.from(tokens.replace(/@theme\s*\{/, ":root {")));
+const svg = files.get("public/brand/logo-black.svg").toString("utf8");
+files.set("src/assets/brand-mark.json", Buffer.from(JSON.stringify({ svg }) + "\n"));
+
+for (const [path, content] of files) {
+  const target = resolve(root, path);
+  if (check) {
+    const current = await readFile(target).catch((error) => {
+      if (error.code !== "ENOENT") throw error;
+      return null;
+    });
+    if (!current?.equals(content)) {
+      console.error(`Soubor neodpovídá zdroji: ${path}`);
+      process.exitCode = 1;
+    }
+  } else {
+    await mkdir(dirname(target), { recursive: true });
+    await writeFile(target, content);
+  }
+}
