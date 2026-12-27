@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/bodhq/bod/b95e8ec2ce0be80f9bc862e6016bcd688a0ffa55/docs/assets/banner-light.svg">
-  <img src="https://raw.githubusercontent.com/bodhq/bod/b95e8ec2ce0be80f9bc862e6016bcd688a0ffa55/docs/assets/banner.svg" alt="bod. Nová generace školních systémů." width="100%">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg">
+  <img src="docs/assets/banner.svg" alt="O projektu" width="100%">
 </picture>
 
 <h1 align="center">bodhq.cz</h1>
