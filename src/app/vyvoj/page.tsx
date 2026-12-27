@@ -1,3 +1,4 @@
+import { PageSchema } from "@/components/PageSchema";
 import { pageMetadata } from "@/content/metadata";
 import { ButtonLink } from "@/components/Button";
 import { MotionDeck } from "@/components/MotionDeck";
@@ -14,6 +15,7 @@ function Arrow() {
 export default function Development() {
   return (
     <main id="content">
+      <PageSchema path="/vyvoj" />
       <section id="instalace" className="showcase" aria-labelledby="install-title">
         <div className="shell">
           <header className="section-intro">

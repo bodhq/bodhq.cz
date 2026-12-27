@@ -1,3 +1,4 @@
+import { PageSchema } from "@/components/PageSchema";
 import { ResetTheme } from "@/components/SiteControls";
 import { pageMetadata } from "@/content/metadata";
 import { links } from "@/content/site";
@@ -9,6 +10,7 @@ const contact = "e.japrrr@gmail.com";
 export default function Privacy() {
   return (
     <main id="content" className="shell info-page">
+      <PageSchema path="/soukromi" />
       <header className="section-intro">
         <div className="section-heading">
           <p className="eyebrow">Maturitní projekt SPŠE Plzeň</p>
