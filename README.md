@@ -1,15 +1,26 @@
-# bodhq.cz
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/bodhq/bod/b95e8ec2ce0be80f9bc862e6016bcd688a0ffa55/docs/assets/banner-light.svg">
+  <img src="https://raw.githubusercontent.com/bodhq/bod/b95e8ec2ce0be80f9bc862e6016bcd688a0ffa55/docs/assets/banner.svg" alt="bod. Nová generace školních systémů." width="100%">
+</picture>
 
-Public website for [bod](https://github.com/bodhq/bod), built with Next.js.
-[Documentation](https://docs.bodhq.cz/) lives in the bod repository. Join the
-[community on Discord](https://discord.gg/EVzeUAKp7c) for feedback or help.
+<h1 align="center">bodhq.cz</h1>
 
-The preview links to the source setup. Only advertise binary installation when
-a public release and its installation assets are available.
+<p align="center">Veřejný web maturitního projektu bod. Představuje školní agendy a možnosti nasazení.</p>
 
-## Development
+<p align="center">
+  <a href="#vývoj">Vývoj</a> &nbsp;
+  <a href="#vizuální-identita">Značka</a> &nbsp;
+  <a href="#katalog-agend">Agendy</a> &nbsp;
+  <a href="#publikování">Nasazení</a>
+</p>
 
-Use Node.js 22 LTS, then run:
+Web [bodhq.cz](https://bodhq.cz/) běží na Next.js. [Nápověda](https://docs.bodhq.cz/) je součástí [repozitáře bodu](https://github.com/bodhq/bod). Zpětnou vazbu přijímáme na [Discordu](https://discord.gg/EVzeUAKp7c).
+
+Náhled odkazuje na instalaci ze zdrojů. Binární instalaci uvádějte až po vydání veřejné verze s instalačními soubory.
+
+## Vývoj
+
+Použijte Node.js 22 LTS.
 
 ```sh
 npm ci
@@ -21,31 +32,26 @@ npm run lint
 npm run build
 ```
 
-Page content is in `src/content/site.ts` and `src/app/page.tsx`. Interactive
-controls are in `src/components/SiteControls.tsx`.
+Obsah najdete v `src/content/site.ts` a `src/app/page.tsx`, interaktivní prvky v `src/components/SiteControls.tsx`.
 
-## Brand assets
+## Vizuální identita
 
-`src/styles/vendor/bod-tokens.css`, `bod-buttons.css`, the logo and the local font are vendored
-from the canonical sources in `bodhq/bod`:
+Styly `src/styles/vendor/bod-tokens.css` a `bod-buttons.css`, logo a místní písmo přebíráme ze zdrojů v `bodhq/bod`.
 
 - `packages/core-web/src/ui/styles/tokens.css`
 - `packages/core-web/src/ui/styles/buttons.css`
 - `packages/core-web/src/ui/actions/button-interactions.ts`
-- `apps/web/public/brand/logo-black.svg` and `logo-white.svg`
+- `apps/web/public/brand/logo-black.svg` a `logo-white.svg`
 - `apps/web/public/fonts/plus-jakarta-sans.ttf`
 - `apps/web/public/fonts/OFL.txt`
 
-With a local checkout of bod, synchronise all brand assets together:
+Z místní kopie bodu synchronizujte všechny podklady najednou.
 
 ```sh
 npm run brand:sync -- ../bod
 ```
 
-The sync script converts the Tailwind `@theme` block to `:root` so that the
-shared button colors also resolve in plain CSS.
-The upstream token file is authoritative. Update the vendored file from that
-source rather than adding a second palette. Licences for the font and reused code are in `public/licenses/`.
+Skript převádí blok Tailwindu `@theme` do `:root`, aby barvy tlačítek fungovaly i v běžném CSS. Paletu upravujte v bodu a poté zopakujte synchronizaci. Licence písma a převzatého kódu jsou v `public/licenses/`.
 
 ## Katalog agend
 
@@ -68,11 +74,9 @@ stejných manifestů. Sestavení
 webu používá uložený soubor `src/content/catalog.json` bez přístupu ke škole.
 Zařazení do přehledu nedokládá dostupnost v instalačním balíčku.
 
-## Publishing
+## Publikování
 
-Build settings and automatic publishing are configured in the hosting project.
-`main` is the production branch; working branches receive preview deployments.
-See [Contributing](CONTRIBUTING.md).
+Sestavení a nasazení řídí hosting. Větev `main` nasazuje produkci, pracovní větve vytvářejí náhledy. Viz [pravidla vývoje](CONTRIBUTING.md).
 
 ## Licence webu
 

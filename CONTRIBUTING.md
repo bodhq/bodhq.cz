@@ -19,3 +19,17 @@ pipeline in this repository.
 
 Require pull requests on `main`. Block force pushes and branch deletion.
 Keep changes on their working branch until validation and review are complete.
+
+## Společná pravidla kódu
+
+Používej anglické identifikátory, PascalCase pro komponenty a pohledy,
+snake_case pro soubory Pythonu a stručné komentáře vysvětlující důvod.
+Dodržuj .editorconfig a formátovač projektu. Uživatelské texty piš
+s diakritikou a respektuj lokalizaci.
+
+Stránky v src/app skládají obsah a komponenty. Kód v src/lib a src/content nesmí záviset na stránkách. Vzhled přebírej synchronizací podle README. Úpravy stylopisů vendor prováděj ve zdroji.
+
+Z kořene repozitáře spusť `python3 .github/standards.py`. Stejnou kontrolu
+spouští CI. Pravidla v `.github/standards.json` určují kontrolované oblasti,
+vyžadované soubory a otisky. Při změně otisku nejprve ověř zdroj a popiš
+důvod změny v PR. Kontrola struktury doplňuje lint, kontrolu typů a revizi.

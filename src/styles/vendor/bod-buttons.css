@@ -28,21 +28,22 @@
     align-items: center;
     justify-content: center;
     min-width: 0;
-    min-height: max(44px, var(--control-height), 2.75em);
+    min-height: var(--control-size);
     max-width: 100%;
-    margin-bottom: var(--button-depth);
-    padding: var(--control-padding-y) 1em;
+    /* hrana je soucasti dotykove plochy, v radku ma tlacitko stejnou vysku jako pole */
+    padding: var(--control-padding-y) max(1em, var(--control-inset-min));
     border: 0;
     border-radius: var(--radius-control);
     background: transparent;
     color: var(--button-ink);
     font-size: var(--bod-type-control);
-    font-weight: var(--bod-type-semibold);
-    line-height: 1.4;
+    font-weight: var(--bod-type-strong);
+    letter-spacing: var(--tracking-label);
+    line-height: var(--leading-control);
     text-decoration: none;
     white-space: normal;
     overflow-wrap: anywhere;
-    cursor: pointer;
+    cursor: var(--cursor-link, pointer);
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     outline: none;
@@ -54,7 +55,7 @@
   .ui-button::after {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: 0 0 var(--button-depth);
     box-sizing: border-box;
     border: 0;
     border-radius: inherit;
@@ -87,17 +88,36 @@
     display: inline-flex;
     align-items: center;
     justify-content: var(--button-content-justify, center);
-    gap: 0.5em;
+    gap: var(--control-gap);
     min-width: 0;
     max-width: 100%;
     pointer-events: none;
-    transform: translateY(var(--button-travel));
+    transform: translateY(calc(var(--button-travel) - var(--button-depth) / 2));
     transition: transform var(--button-duration) var(--bod-easing-press);
   }
+  .ui-button[data-size="tile"] {
+    --button-rest-face: var(--color-brand-base);
+    --button-ink: var(--color-brand-text);
+    --button-content-justify: flex-start;
+    font-size: clamp(1.125rem, 3cqi, 2rem);
+    font-weight: var(--bod-type-bold);
+    min-height: 4.5em;
+    padding: var(--bod-space-4);
+    text-align: start;
+    border-radius: var(--bod-shape-panel);
+  }
+  .ui-button[data-size="tile"] > .button-content {
+    width: 100%;
+  }
   .ui-button[data-variant="secondary"] {
+    --button-depth: min(0.125em, var(--bod-space-1));
     --button-edge-mix: var(--action-secondary-edge-mix);
-    --button-rest-face: var(--theme-surface-200);
+    --button-rest-face: var(--surface-secondary-action);
     --button-ink: var(--color-text-primary);
+  }
+  .ui-button[data-variant="secondary"]::before,
+  .ui-button:disabled::before {
+    box-shadow: var(--surface-outline);
   }
   .ui-button[data-tone] {
     --button-rest-face: var(--button-tone);
@@ -163,15 +183,15 @@
     --button-duration: var(--bod-motion-instant);
   }
   .ui-button:disabled:not([aria-busy="true"]) {
-    --button-rest-face: var(--theme-surface-300);
+    --button-rest-face: color-mix(in srgb, var(--theme-surface-300), var(--theme-surface-200));
     --button-edge-mix: var(--action-disabled-edge-mix);
     --button-edge: color-mix(in oklch, var(--button-rest-face) var(--button-edge-mix), black);
     --button-ink: var(--color-text-secondary);
     --button-travel: calc(var(--button-depth) / 2);
-    cursor: not-allowed;
+    cursor: var(--cursor-blocked, not-allowed);
   }
   .ui-button[aria-busy="true"] {
-    cursor: progress;
+    cursor: var(--cursor-progress, progress);
   }
   .ui-button:has(> .ui-button-pending) > .button-content {
     opacity: 0;
@@ -190,12 +210,6 @@
   :root:is(.dark, [data-theme="dark"]) .ui-button {
     --button-secondary-surface: var(--theme-surface-300);
   }
-  :root:is(.dark, [data-theme="dark"]) .ui-button[data-variant="secondary"]:not([data-tone]) {
-    --button-rest-face: var(--bod-dark-action-fill);
-  }
-  :root:is(.dark, [data-theme="dark"]) .ui-button:disabled:not([aria-busy="true"]) {
-    --button-rest-face: var(--theme-surface-200);
-  }
   .ui-button[data-button-motion="spring"]::before {
     transition-property: background-color;
   }
@@ -203,31 +217,33 @@
     transition: none;
   }
   .ui-button[data-size="sm"] {
-    padding: 0.286em 0.857em;
+    padding: 0.286em max(0.857em, var(--control-inset-min));
   }
   .ui-button[data-size="lg"] {
     min-height: max(44px, calc(var(--control-height) + 0.5em), 3em);
-    padding-inline: 1.333em;
+    padding-inline: max(1.333em, var(--control-inset-min));
   }
   .ui-button[data-size="icon"] {
-    width: max(44px, var(--control-height), 2.75em);
-    min-width: max(44px, var(--control-height), 2.75em);
-    height: max(44px, var(--control-height), 2.75em);
+    width: var(--control-size);
+    min-width: var(--control-size);
+    height: var(--control-size);
     padding: 0;
     flex-shrink: 0;
   }
   @media (prefers-reduced-motion: reduce) {
-    .ui-button::before,
-    .button-content {
-      transition: none;
+    .ui-button {
+      --button-lift: 0px;
     }
+  }
+  :where(:root[data-reduce-motion="true"]) .ui-button {
+    --button-lift: 0px;
   }
 }
 
 @layer utilities {
   .ui-button .button-content > svg {
-    width: 1em;
-    height: 1em;
+    width: var(--icon-control);
+    height: var(--icon-control);
     flex-shrink: 0;
   }
 }
