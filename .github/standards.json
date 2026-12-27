@@ -1,0 +1,38 @@
+{
+  "roots": [
+    ".github/",
+    "src/",
+    "scripts/"
+  ],
+  "required": [
+    "README.md",
+    "CONTRIBUTING.md",
+    "src/app/layout.tsx",
+    "src/app/globals.css",
+    "src/components/Button.tsx"
+  ],
+  "excluded_names": [
+    ".env",
+    ".env.local",
+    ".env.production",
+    ".env.development",
+    "AGENTS.md",
+    "AGENTS.override.md"
+  ],
+  "assets": {
+    ".editorconfig": "4afc0408e58472f715b5d93a323392b0a23b0da783200acc9030042baa97faf7",
+    ".github/standards.py": "9c5575b66c2fb25652bac33f80976baa130e3f9a2b6550dbc013cc3f30342db4"
+  },
+  "boundaries": [
+    {
+      "files": "^src/(lib|content)/",
+      "forbid": "from\\s+[\"'](?:@/|(?:\\.\\./)+)app/",
+      "message": "Porušení hranice vrstvy. Přesuň závislost do nadřazené části."
+    },
+    {
+      "files": "^src/(?!styles/vendor/).*\\.css$",
+      "forbid": "(?i)(?:#[0-9a-f]{6}|0x[0-9a-f]{6})\\b",
+      "message": "Použij tokeny vzhledu místo přímého zápisu barvy."
+    }
+  ]
+}
