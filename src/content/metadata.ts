@@ -14,7 +14,7 @@ export function versionedAsset(path: string) {
 
 export const pages = {
   "/": {
-    title: "Školní informační systém s otevřeným kódem",
+    title: "Školní informační systém s otevřeným kódem | bod",
     shareTitle: "Nová generace školních systémů",
     description:
       "Eliáš a Filip ze SPŠE Plzeň vyvíjejí bod jako maturitní projekt. Prohlédněte si školní agendy nebo vyzkoušejte otevřený kód na vlastním počítači.",
@@ -25,23 +25,23 @@ export const pages = {
     title: "Školní agendy a komunitní moduly | bod",
     shareTitle: "Které moduly bodu si můžete vyzkoušet?",
     description: "Přehled školních agend ve zdrojovém kódu, jejich závislostí a plánovaných integrací.",
-    image: versionedAsset("/share/bod.jpg"),
-    alt: "Bílé logo bod na tmavém pozadí.",
+    image: versionedAsset("/share/moduly.jpg"),
+    alt: "bod – Školní agendy",
   },
   "/soukromi": {
     title: "Soukromí a kontakt | bod",
     shareTitle: "Kdo provozuje bodhq.cz",
     description: "Autoři maturitního projektu bod, kontakt na provozovatele webu, informace o osobních údajích a licencích.",
-    image: versionedAsset("/share/bod.jpg"),
-    alt: "Bílé logo bod na tmavém pozadí.",
+    image: versionedAsset("/share/soukromi.jpg"),
+    alt: "bod – Soukromí",
   },
   "/vyvoj": {
-    title: "Lokální instalace a vývoj školního informačního systému",
+    title: "Lokální instalace a vývoj školního informačního systému | bod",
     shareTitle: "Jak spustit bod na vlastním počítači",
     description:
       "Spusťte si bod ze zdrojového kódu. Najdete tu potřebné nástroje, příkazy ke zkopírování, závislosti modulů a dokumentaci pro vývojáře.",
     image: versionedAsset("/share/vyvoj.jpg"),
-    alt: "Tři klávesy se symbolem kódu a nápis Spustit lokálně.",
+    alt: "bod – Spustit lokálně",
   },
 };
 

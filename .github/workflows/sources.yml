@@ -37,3 +37,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: npm run build
+      - run: python3 scripts/seo.py .next/server/app public

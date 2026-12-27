@@ -8,6 +8,7 @@ const check = args.includes("--check");
 const files = new Map();
 
 for (const [from, to] of [
+  ["apps/docs/scripts/seo.py", "scripts/seo.py"],
   ["packages/core-web/src/ui/styles/buttons.css", "src/styles/vendor/bod-buttons.css"],
   ["packages/core-web/src/ui/actions/button-interactions.ts", "src/lib/vendor/button-interactions.ts"],
   ["apps/web/public/brand/logo-black.svg", "public/brand/logo-black.svg"],

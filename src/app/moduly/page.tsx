@@ -1,3 +1,4 @@
+import { PageSchema } from "@/components/PageSchema";
 import Link from "next/link";
 import { pageMetadata } from "@/content/metadata";
 import { agendaContent, links } from "@/content/site";
@@ -12,6 +13,7 @@ const modules = (Object.keys(catalog.modules) as ModuleId[])
 export default function Modules() {
   return (
     <main id="content" className="shell info-page">
+      <PageSchema path="/moduly" />
       <header className="section-intro">
         <div className="section-heading">
           <p className="eyebrow">Maturitní projekt ve vývoji</p>

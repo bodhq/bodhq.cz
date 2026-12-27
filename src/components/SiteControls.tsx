@@ -1,5 +1,6 @@
 "use client";
 
+import { Contrast } from "lucide-react";
 import { useEffect, useState } from "react";
 import { bindButtonInteractions } from "@/lib/vendor/button-interactions";
 import { Button } from "./Button";
@@ -40,10 +41,7 @@ export function ThemeToggle() {
         } catch {}
       }}
     >
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
-        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.6" />
-        <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" />
-      </svg>
+      <Contrast aria-hidden="true" size={20} />
     </Button>
   );
 }

@@ -20,6 +20,7 @@ await include("bodhq.cz", join(root, "LICENSE"));
 for (const [name, file] of Object.entries({
   next: "license.md",
   react: "LICENSE",
+  "lucide-react": "LICENSE",
   "react-dom": "LICENSE",
   scheduler: "LICENSE",
   "styled-jsx": "license.md",

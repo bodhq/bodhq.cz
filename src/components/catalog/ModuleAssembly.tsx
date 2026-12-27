@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "lucide-react";
 import { useId, useState } from "react";
 import { agendas, requirements, type AgendaId } from "@/content/site";
 import { AgendaSymbol } from "./AgendaSymbol";
@@ -47,16 +48,7 @@ export function AgendaKeypad({ value, onChange, descriptionId }: KeypadProps) {
               <AgendaSymbol name={item.id} />
               {item.name}
               {!descriptionId && requirements[value].includes(item.id) && (
-                <svg className={styles.included} viewBox="0 0 16 16" aria-hidden="true">
-                  <path
-                    d="M3 8l3 3 7-7"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <Check className={styles.included} aria-hidden="true" />
               )}
             </Button>
           ))}
