@@ -89,7 +89,9 @@ export default function Modules() {
           <p>
             Maturitní projekt vyvíjejí jen Eliáš Jan Procházka a Filip Nagy.
             Během zpracování práce externí příspěvky nepřijímáme.
-            Na <a href={links.discord}>Discordu</a> nám můžete popsat, co vám chybí.
+            Vydané komunitní moduly a jejich požadavky najdete v{" "}
+            <a href={links.registry}>registru modulů</a>. Na{" "}
+            <a href={links.discord}>Discordu</a> nám můžete popsat, co vám chybí.
             Neposílejte exporty ani osobní údaje.
           </p>
         </div>

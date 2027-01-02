@@ -135,6 +135,14 @@
       "limit": "Platnost zařazení při přestupu nebo ukončení studia."
     },
     {
+      "id": "mcp",
+      "name": "MCP",
+      "purpose": "assistant",
+      "category": "Školní agent",
+      "scope": "Připojení vlastního školního agenta přes MCP.",
+      "limit": "Pověření uživatele, rozsah údajů, příjemce a možnost přístup odvolat."
+    },
+    {
       "id": "msmt",
       "name": "MŠMT",
       "purpose": "reporting",

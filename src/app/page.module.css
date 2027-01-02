@@ -2,6 +2,33 @@
   --hero-span: min(108vw, 124svh);
   --hero-lift: 0px;
 }
+.pilot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--bod-space-6);
+  padding-block: clamp(2rem, 5vw, 5rem);
+  border-block: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+.pilot > div:first-child {
+  max-width: 39rem;
+  display: grid;
+  gap: var(--bod-space-3);
+  line-height: 1.55;
+}
+.pilot h2 {
+  font-size: clamp(1.75rem, 3vw, 3rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.pilot :global(.eyebrow) {
+  color: var(--color-brand-accessible);
+}
+.pilot .links {
+  margin-top: 0;
+  justify-content: flex-start;
+}
 .project {
   padding-block: clamp(2.5rem, 6svh, 6rem) clamp(4rem, 9vw, 9rem);
 }
