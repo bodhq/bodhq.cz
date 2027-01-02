@@ -88,22 +88,12 @@
     }
   }
 
-  .ui-button[data-variant="secondary"]:not(:disabled),
   .ui-button[data-variant="keycap"] {
     --button-rest-face: var(--key-face);
     --button-edge: var(--key-edge);
     --button-ink: var(--color-text-primary);
-  }
-  .ui-button[data-variant="keycap"][aria-checked="true"],
-  .ui-button[data-variant="keycap"][aria-pressed="true"],
-  .ui-button[data-variant="primary"]:not(:disabled) {
-    --button-rest-face: var(--bod-brand-lime);
-    --button-edge: var(--bod-brand-lime-edge);
-    --button-ink: var(--bod-brand-ink);
-  }
-
-  .ui-button[data-variant="keycap"] {
     --button-depth: var(--deck-key-depth);
+    --button-lift: calc(var(--button-depth) * 0.23);
     --key-radius: calc(var(--button-depth) * 1.67);
     --key-inset: calc(var(--button-depth) * 0.23);
     display: grid;
@@ -121,15 +111,17 @@
       rgb(0 0 0 / 45%);
   }
 
-  .ui-button:not([data-variant="keycap"]) {
-    --button-depth: 0.3em;
-  }
-  .ui-button {
-    --button-lift: calc(var(--button-depth) * 0.23);
+  .ui-button[data-variant="keycap"][aria-checked="true"],
+  .ui-button[data-variant="keycap"][aria-pressed="true"] {
+    --button-rest-face: var(--bod-brand-lime);
+    --button-edge: var(--bod-brand-lime-edge);
+    --button-ink: var(--bod-brand-ink);
   }
 
-  .ui-button:not([data-variant="keycap"])::after,
   .ui-button[data-variant="keycap"]::before {
+    inset: calc(var(--key-inset) * 2) var(--key-inset) var(--key-inset);
+    border-radius: calc(var(--key-radius) - var(--key-inset));
+    transform: none;
     background: linear-gradient(
       90deg,
       var(--button-edge),
@@ -137,12 +129,6 @@
     );
     box-shadow: 0 calc(var(--button-depth) * 0.12) calc(var(--button-depth) / 4)
       var(--deck-shadow);
-  }
-
-  .ui-button[data-variant="keycap"]::before {
-    inset: calc(var(--key-inset) * 2) var(--key-inset) var(--key-inset);
-    border-radius: calc(var(--key-radius) - var(--key-inset));
-    transform: none;
   }
 
   /* klikatelna zustava i horni hrana vysunute klavesy */
@@ -156,10 +142,6 @@
   .ui-button[data-variant="keycap"] > .button-content {
     bottom: var(--button-depth);
     border-radius: calc(var(--key-radius) - var(--key-inset));
-  }
-
-  .ui-button:not([data-variant="keycap"])::before,
-  .ui-button[data-variant="keycap"] > .button-content {
     background-color: var(--button-face);
     background-image: linear-gradient(
       150deg,
@@ -183,7 +165,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-button {
+    .ui-button[data-variant="keycap"] {
       --button-lift: 0px;
     }
   }

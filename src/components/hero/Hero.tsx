@@ -1,4 +1,3 @@
-import { links } from "@/content/site";
 import { ButtonLink } from "../Button";
 import { GlassHero } from "./GlassHero";
 
@@ -13,11 +12,11 @@ export function Hero() {
           školních systémů<span className="period">.</span>
         </h1>
         <div className="actions">
-          <ButtonLink variant="primary" size="lg" href={links.discord}>
-            Přidat se na Discord <span aria-hidden="true">↗</span>
+          <ButtonLink variant="primary" size="lg" href="#projekt">
+            Prozkoumat bod <span aria-hidden="true">↓</span>
           </ButtonLink>
-          <ButtonLink size="lg" href="#projekt">
-            O projektu <span aria-hidden="true">↓</span>
+          <ButtonLink size="lg" href="/vyvoj" prefetch={false}>
+            Spustit lokálně <span aria-hidden="true">→</span>
           </ButtonLink>
         </div>
       </GlassHero>
