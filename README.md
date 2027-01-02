@@ -1,9 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg">
-  <img src="docs/assets/banner.svg" alt="O projektu" width="100%">
+  <img src="docs/assets/banner.svg" alt="bodhq.cz · O projektu" width="100%">
 </picture>
-
-<h1 align="center">bodhq.cz</h1>
 
 <p align="center">Veřejný web maturitního projektu bod. Představuje školní agendy a možnosti nasazení.</p>
 
@@ -68,7 +66,7 @@ npm run catalog:sync -- ../bod --check
 Skript čte pouze manifesty, seznam plánů a jejich české texty
 z `apps/web/src/application/i18n/plans-cs.json`. Kód agend se nespouští.
 Při přidání agendy doplňte také krátký popis pro čtenáře webu
-v `src/content/site.ts` a ikonu v `src/components/AgendaSymbol.tsx`.
+v `src/content/site.ts` a ikonu v `src/components/catalog/AgendaSymbol.tsx`.
 Přehled přímých závislostí i výběr na stránce pro vývojáře vycházejí ze
 stejných manifestů. Sestavení
 webu používá uložený soubor `src/content/catalog.json` bez přístupu ke škole.

@@ -1,6 +1,7 @@
 import catalog from "./catalog.json";
 
 export const links = {
+  registry: "https://registry.bodhq.cz",
   docs: "https://docs.bodhq.cz",
   github: "https://github.com/bodhq/bod",
   discord: "https://discord.gg/EVzeUAKp7c",

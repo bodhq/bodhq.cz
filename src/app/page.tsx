@@ -15,6 +15,22 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, "\\u003c") }}
       />
       <Hero />
+      <section className={`shell ${styles.pilot}`} aria-labelledby="pilot-title">
+        <div>
+          <p className="eyebrow">Připravujeme první pilot</p>
+          <h2 id="pilot-title">Jedna hodina očima celé školy</h2>
+          <p>
+            Přesuň učebnu, zkontroluj změnu jako žák a zapiš docházku jako učitel.
+            Pro první zkoušku použij fiktivní školu a smyšlená data.
+          </p>
+        </div>
+        <div className={styles.links}>
+          <ButtonLink variant="primary" href={`${links.docs}/getting-started/introduction/#jak-si-projít-pilot`}>
+            Projít pilot <span aria-hidden="true">↗</span>
+          </ButtonLink>
+          <ButtonLink href={`${links.github}/releases`}>Vydání na GitHubu</ButtonLink>
+        </div>
+      </section>
       <section id="projekt" className={styles.project} aria-labelledby="project-title">
         <header data-scroll-scene="" className={`shell ${styles.center}`}>
           <p className="eyebrow">Neděle, 20:05</p>
