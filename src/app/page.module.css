@@ -2,35 +2,8 @@
   --hero-span: min(108vw, 124svh);
   --hero-lift: 0px;
 }
-.pilot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--bod-space-6);
-  padding-block: clamp(2rem, 5vw, 5rem);
-  border-block: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-}
-.pilot > div:first-child {
-  max-width: 39rem;
-  display: grid;
-  gap: var(--bod-space-3);
-  line-height: 1.55;
-}
-.pilot h2 {
-  font-size: clamp(1.75rem, 3vw, 3rem);
-  line-height: 1.1;
-  text-wrap: balance;
-}
-.pilot :global(.eyebrow) {
-  color: var(--color-brand-accessible);
-}
-.pilot .links {
-  margin-top: 0;
-  justify-content: flex-start;
-}
 .project {
-  padding-block: clamp(2.5rem, 6svh, 6rem) clamp(4rem, 9vw, 9rem);
+  padding-block: clamp(2.5rem, 6svh, 6rem) clamp(4rem, 9vw, 8rem);
 }
 .center {
   text-align: center;
@@ -46,24 +19,25 @@
   display: block;
 }
 .center h2 span:last-child,
-.stories h3 span {
+.stories h3 span,
+.accent {
   color: var(--color-brand-accessible);
 }
 .center > p:last-of-type {
   margin: var(--bod-space-6) auto 0;
-  max-width: 35em;
+  max-width: 36em;
   font-size: clamp(1rem, 1.5vw, 1.25rem);
 }
 .center > p:last-of-type,
 .stories p {
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--color-text-secondary);
   text-wrap: pretty;
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .project {
     /* kamera konci v meritku .717, logo ma pomer stran 27 ku 16 */
-    --below-mark: calc(50svh - var(--hero-span) * .717 * 8 / 27 + var(--hero-lift));
+    --below-mark: max(0px, calc(50svh - var(--hero-span) * .717 * 8 / 27 + var(--hero-lift)));
     position: relative;
     margin-block-start: calc(-1 * var(--below-mark));
     padding-block-start: clamp(1.75rem, 4.5svh, 3.5rem);
@@ -76,25 +50,30 @@
       view-timeline-name: --project-entry;
       view-timeline-inset: 0 calc(100% - 100svh);
     }
-    .center > p,
-    .center h2 span,
+    .project .center > p,
+    .project .center h2 span,
     .clockScene {
       --arrival: calc(var(--below-mark) + var(--stagger, 0px));
       animation: headline-arrive cubic-bezier(.32, 0, .18, 1) backwards;
       animation-timeline: --project-entry;
       animation-range: entry calc(var(--arrival) - 25svh) entry var(--arrival);
     }
-    .center h2 span:first-child {
+    .project .center h2 span:first-child {
       --stagger: 4svh;
     }
-    .center h2 span:last-child {
+    .project .center h2 span:last-child {
       --stagger: 8svh;
     }
-    .center > p:last-child {
+    .project .center > p:last-child {
       --stagger: 12svh;
     }
     .clockScene {
       --stagger: 16svh;
+    }
+    .operationsGlass {
+      animation: glass-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
     }
   }
 }
@@ -102,6 +81,14 @@
   from {
     opacity: 0;
     translate: 0 clamp(1.5rem, 5svh, 3rem);
+  }
+}
+@keyframes glass-drift {
+  from {
+    translate: 0 5%;
+  }
+  to {
+    translate: 0 -5%;
   }
 }
 .clockScene {
@@ -191,7 +178,8 @@
 .center[data-away] > p,
 .center[data-away] h2 span,
 .clockScene[data-away],
-.clockScene[data-away] .clock span::before {
+.clockScene[data-away] .clock span::before,
+.operations[data-away] .operationsGlass {
   animation: none;
 }
 @keyframes seconds {
@@ -201,15 +189,15 @@
 .stories {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(2rem, 5vw, 6rem);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
 }
-.stories > div {
+.stories > article {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 .stories h3 {
-  font-size: clamp(2rem, 3.35vw, 3rem);
+  font-size: clamp(1.85rem, 3.1vw, 2.75rem);
   line-height: 1.08;
 }
 .stories p {
@@ -218,6 +206,40 @@
 .stories a {
   margin-top: auto;
 }
+/* sklo zustava podle brand/docs/glass.md na okraji obrazu, za textem je klidna plocha */
+.operations {
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(4rem, 8vw, 7.5rem);
+  border-bottom: 1px solid var(--theme-border-subtle);
+}
+.operationsInner {
+  position: relative;
+  z-index: 1;
+}
+.operationsGlass {
+  position: absolute;
+  pointer-events: none;
+  inset-block: -10%;
+  inset-inline-end: -18%;
+  width: min(40vw, 34rem);
+  aspect-ratio: 1;
+  background: url("/brand/glass-light.webp") center / contain no-repeat;
+  opacity: 0.42;
+  mask-image:
+    linear-gradient(to left, black 46%, transparent 88%),
+    radial-gradient(ellipse 68% 68% at 68% 50%, black 26%, transparent 78%);
+  mask-composite: intersect;
+}
+:global(.dark) .operationsGlass {
+  background-image: url("/brand/glass-dark.webp");
+  opacity: 0.56;
+}
+.pillars h3 {
+  font-size: var(--bod-type-emphasis);
+  line-height: 1.25;
+  margin-bottom: var(--bod-space-2);
+}
 .links {
   display: flex;
   gap: var(--bod-space-3);
@@ -225,12 +247,22 @@
   margin-top: var(--bod-space-6);
 }
 .community {
-  padding-block: clamp(4rem, 10vw, 10rem);
+  padding-block: clamp(4rem, 9vw, 8.5rem);
 }
 .community > p:last-of-type {
-  max-width: 23em;
+  max-width: 28em;
   text-wrap: balance;
   margin-bottom: var(--bod-space-6);
+}
+.pilot {
+  border-top: 1px solid var(--theme-border-subtle);
+}
+.pilot header {
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.pilot header h2 {
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  margin-bottom: 0;
 }
 @media (width < 54rem) {
   .stories {
@@ -238,10 +270,15 @@
     max-width: 30rem;
     text-align: center;
   }
-  .stories > div {
+  .stories > article {
     align-items: center;
   }
   .links {
     justify-content: center;
+  }
+  .operationsGlass {
+    inset-inline-end: -30%;
+    width: 24rem;
+    opacity: 0.28;
   }
 }
